@@ -1,12 +1,7 @@
 class InboxController < ApplicationController
   def index
-    scope = Current.user.todos.pending
-    @todos = case params[:sort]
-    when "created"
-      scope.order(created_at: :desc)
-    else
-      scope.order(due_at: :asc, created_at: :desc)
-    end
-    @sort = params[:sort] == "created" ? "created" : "due"
+    # Inbox holds the unscheduled todos; dated ones live on the Today screen, so
+    # the list stays clean (no due-date chips).
+    @todos = Current.user.todos.pending.where(due_at: nil).order(created_at: :desc)
   end
 end

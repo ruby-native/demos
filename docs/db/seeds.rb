@@ -23,7 +23,9 @@ dentist_due     = [ today.beginning_of_day + 20.hours, buy_milk_due + 2.hours ].
 [
   { title: "Renew passport",           due_at: today + 5.days },
   { title: "Cancel old gym membership" },
-  { title: "Plan weekend trip",        description: "Look into Bend or the coast." }
+  { title: "Plan weekend trip",        description: "Look into Bend or the coast." },
+  { title: "Reply to the landlord" },
+  { title: "Back up the laptop",       description: "Photos and the Documents folder." }
 ].each { |attrs| user.todos.create!(attrs) }
 
 [

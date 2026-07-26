@@ -1,9 +1,12 @@
 <% content_for :title, "Inbox" %>
 
+<%# A title dropdown (position: :title): the title is the current list, and the
+    menu switches between lists with a check on the selected one. action: :replace
+    keeps the tab root flat instead of stacking a back entry. %>
 <%= native_navbar_tag("Inbox") do |navbar| %>
-  <% navbar.button icon: "ellipsis.circle" do |menu| %>
-    <% menu.item "Sort by due date", href: inbox_path(sort: "due"),     icon: "calendar", selected: @sort == "due" %>
-    <% menu.item "Sort by created",  href: inbox_path(sort: "created"), icon: "clock",    selected: @sort == "created" %>
+  <%= navbar.button position: :title do |menu| %>
+    <%= menu.item "Inbox",   href: inbox_path,   action: :replace, icons: { ios: "tray", android: "inbox" }, selected: true %>
+    <%= menu.item "Archive", href: archive_path, action: :replace, icons: { ios: "archivebox", android: "archive" } %>
   <% end %>
 <% end %>
 <%= native_fab_tag(icons: { ios: "plus", android: "add" }, href: new_todo_path) %>
