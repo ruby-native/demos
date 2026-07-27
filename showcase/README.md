@@ -1,24 +1,22 @@
-# README
+# Shelf
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A book library demo app. Track what you're reading, rate what you've finished, and browse your shelf. This is the Advanced Mode showcase: the source of marketing screenshots and the hosted demo.
 
-Things you may want to cover:
+- **Stack:** Rails, Hotwire, Tailwind CSS
+- **Mode:** Advanced (native push/pop transitions, signal elements via ERB helpers)
+- **Port:** 3005
 
-* Ruby version
+## Run
 
-* System dependencies
+```bash
+bundle install
+bin/rails db:setup
+bin/dev
+```
 
-* Configuration
+## Sign in
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```
+email:    demo@example.com
+password: password
+```
