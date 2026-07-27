@@ -1,14 +1,24 @@
 <% content_for :title, "Testing" %>
 
 <%= native_navbar_tag("Testing") %>
-<%= native_push_tag %>
 <%= native_overscroll_tag(top: "#f2f2f7", bottom: "#0d9488") %>
 
 <h1 class="<%= "native-hidden" if native_app? %>">Testing</h1>
 
 <p id="color-scheme">Scheme: unknown</p>
 
+<%# Regenerated every request, so a UI test can prove a reload actually
+    happened rather than just that the page still looks right. %>
+<p id="request-id">Request: <%= SecureRandom.hex(4) %></p>
+
+<%# Two external links because the platforms route them differently. Android
+    sends any off-domain top-level navigation to a Custom Tab, so the plain link
+    is enough there. iOS only breaks out to SFSafariViewController through
+    createWebViewWith, which needs target="_blank". %>
 <p><a id="external-link" href="https://example.com/">External link</a></p>
+<p><a id="external-link-blank" href="https://example.com/" target="_blank" rel="noopener">External link (new tab)</a></p>
+
+<p><a id="push-link" href="<%= testing_push_path %>">Push permission</a></p>
 
 <script>
   (function() {

@@ -1,9 +1,12 @@
 <li>
+  <%# The button's only content is an icon, so it carries the todo's name for
+      screen readers. UI tests match on the same name. %>
   <% if todo.completed? %>
     <%= button_to uncomplete_todo_path(todo),
           method: :patch,
           form: { class: "row-status-form" },
           class: "row-status-button",
+          aria: { label: "Reopen #{todo.title}" },
           data: native_haptic_data(:impact) do %>
       <%= status_icon(todo) %>
     <% end %>
@@ -12,6 +15,7 @@
           method: :patch,
           form: { class: "row-status-form" },
           class: "row-status-button",
+          aria: { label: "Complete #{todo.title}" },
           data: native_haptic_data(:success) do %>
       <%= status_icon(todo) %>
     <% end %>

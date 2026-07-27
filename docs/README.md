@@ -46,6 +46,14 @@ password: password123
 The umbrella `bin/ci` boots this app as the target for native UI test suites. Two env vars control test-only behavior:
 
 - `RUBY_NATIVE_MODE` sets `app.mode` in `config/ruby_native.yml` (rendered through ERB). Defaults to `normal`; set `advanced` to boot an Advanced Mode instance.
-- `RUBY_NATIVE_TEST_SUPPORT=1` reveals the Testing link on the profile page. That link opens `/testing`, a page holding everything not tied to a recording page: push registration, overscroll colors, an external link, and a color scheme indicator. Recordings never set the env var, so they never see any of it.
+- `RUBY_NATIVE_TEST_SUPPORT=1` reveals the Testing link on the profile page. That link opens `/testing`, a page holding everything not tied to a recording page: overscroll colors, external links, and a color scheme indicator. Recordings never set the env var, so they never see any of it.
 
-Each CI instance gets its own database via `DATABASE_URL` (for example `sqlite3:storage/ci_android.sqlite3` on port 3024) so concurrent suites never share mutable state with each other or with `bin/dev`.
+`/testing/push` is the only page carrying `native_push_tag`. Notification permission is one-shot per install, so keeping it off `/testing` means the push test is the only one that can consume the prompt.
+
+Each CI instance gets its own database via `DATABASE_URL` so concurrent suites never share mutable state with each other or with `bin/dev`:
+
+| Instance | Port | Database |
+|---|---|---|
+| iOS, Normal | 3004 | `sqlite3:storage/ci_ios_normal.sqlite3` |
+| iOS, Advanced | 3014 | `sqlite3:storage/ci_ios_advanced.sqlite3` |
+| Android, Normal | 3024 | `sqlite3:storage/ci_android.sqlite3` |

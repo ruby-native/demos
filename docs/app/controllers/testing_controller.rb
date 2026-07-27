@@ -4,4 +4,7 @@
 class TestingController < ApplicationController
   def index
   end
+
+  def push
+  end
 end

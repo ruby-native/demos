@@ -1,19 +1,23 @@
-<% content_for :title, "Inbox" %>
+<%# Archive is a stub that reuses this list, so the current list is whichever
+    path we were reached by. %>
+<% archived = request.path == archive_path %>
+<% list_title = archived ? "Archive" : "Inbox" %>
+<% content_for :title, list_title %>
 
 <%# A title dropdown (position: :title): the title is the current list, and the
     menu switches between lists with a check on the selected one. action: :replace
     keeps the tab root flat instead of stacking a back entry. %>
-<%= native_navbar_tag("Inbox") do |navbar| %>
+<%= native_navbar_tag(list_title) do |navbar| %>
   <%= navbar.button position: :title do |menu| %>
-    <%= menu.item "Inbox",   href: inbox_path,   action: :replace, icons: { ios: "tray", android: "inbox" }, selected: true %>
-    <%= menu.item "Archive", href: archive_path, action: :replace, icons: { ios: "archivebox", android: "archive" } %>
+    <%= menu.item "Inbox",   href: inbox_path,   action: :replace, icons: { ios: "tray", android: "inbox" }, selected: !archived %>
+    <%= menu.item "Archive", href: archive_path, action: :replace, icons: { ios: "archivebox", android: "archive" }, selected: archived %>
   <% end %>
 <% end %>
 <%= native_fab_tag(icons: { ios: "plus", android: "add" }, href: new_todo_path) %>
 <%= web_fab(href: new_todo_path, label: "New todo") %>
 <%= native_badge_tag(tab: @todos.size) %>
 
-<h1 class="<%= "native-hidden" if native_app? %>">Inbox</h1>
+<h1 class="<%= "native-hidden" if native_app? %>"><%= list_title %></h1>
 
 <% if @todos.any? %>
   <ul class="todos">

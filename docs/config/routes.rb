@@ -3,6 +3,10 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
 
   get "testing", to: "testing#index", as: :testing
+  # Push lives on its own page so only the push test triggers the permission
+  # prompt. The prompt is one-shot per install, so any other test that landed
+  # on a page carrying native_push_tag would consume it first.
+  get "testing/push", to: "testing#push", as: :testing_push
 
   get "today", to: "today#index", as: :today
   get "inbox", to: "inbox#index", as: :inbox
