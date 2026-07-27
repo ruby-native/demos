@@ -2,19 +2,18 @@
 
 <%= native_navbar_tag do |navbar| %>
   <% navbar.button "More", icons: { ios: "ellipsis.circle", android: "more_vert" } do |menu| %>
-    <% if @book.currently_reading? %>
-      <% menu.item "Update progress", href: edit_progress_book_path(@book), icons: { ios: "book", android: "menu_book" } %>
-    <% end %>
+    <%# Each item clicks the matching hidden button_to further down the page, so
+        there is no route or controller action behind the menu that the web
+        version doesn't already use. %>
     <% if @book.want_to_read? %>
       <% menu.item "Start reading", click: "#status-reading", icons: { ios: "book", android: "menu_book" } %>
-    <% end %>
-    <% unless @book.finished? %>
       <% menu.item "Mark as finished", click: "#status-finished", icons: { ios: "checkmark.circle", android: "check_circle" } %>
-    <% end %>
-    <% if @book.finished? %>
+    <% elsif @book.currently_reading? %>
+      <% menu.item "Update progress", href: edit_progress_book_path(@book), icons: { ios: "book", android: "menu_book" } %>
+      <% menu.item "Mark as finished", click: "#status-finished", icons: { ios: "checkmark.circle", android: "check_circle" } %>
+      <% menu.item "Move to want to read", click: "#status-want", icons: { ios: "bookmark", android: "bookmark" } %>
+    <% else %>
       <% menu.item "Move back to reading", click: "#status-reading", icons: { ios: "book", android: "menu_book" } %>
-    <% end %>
-    <% unless @book.want_to_read? %>
       <% menu.item "Move to want to read", click: "#status-want", icons: { ios: "bookmark", android: "bookmark" } %>
     <% end %>
     <% menu.item "Delete", click: "#delete-book", icons: { ios: "trash", android: "delete" } %>
