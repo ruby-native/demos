@@ -20,6 +20,11 @@
   </head>
 
   <body>
+    <%# Only pushed pages set :hide_native_tabs. A page that Advanced Mode
+        presents as a modal (anything ending in /new or /edit) is already
+        covering the tab bar, and dropping the tabs element there reads as a
+        sign-out, which restarts the app at its entry point. See todos/show for
+        the pattern. %>
     <%= native_tabs_tag if authenticated? && !content_for?(:hide_native_tabs) %>
 
     <main class="page native-inset">
