@@ -22,11 +22,79 @@
 }
 
 @layer base {
+  :root {
+    /* Lets the UA render form controls, the range slider, and the scroll
+       canvas to match. Without it the select and file picker stay light. */
+    color-scheme: light dark;
+  }
+  html {
+    /* The rubber-band area past either end of the page. In the app the same
+       color comes through native_overscroll_tag in the layout. */
+    background-color: var(--color-surface);
+  }
   body {
     font-feature-settings: "kern", "ss01";
   }
   h1, h2 {
     font-family: var(--font-display);
+  }
+}
+
+/* Dark mode.
+   Every color on the page resolves through a theme variable, so this is a
+   palette swap rather than a dark: variant on each element. Each step keeps
+   its light-mode role and trades ends of the ramp: stone-900 is still the
+   primary text color, stone-200 is still the quiet fill. Unlayered on
+   purpose, so it wins over the @theme values Tailwind emits in @layer theme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* --color-surface matches appearance.background_color.dark in
+       config/ruby_native.yml so the native chrome and the web view agree.
+       --color-white does double duty and both roles want the same value: the
+       card fill behind bg-white, and the ink that sits on a saturated fill
+       (text-white on bg-accent-600). */
+    --color-surface: #171210;
+    --color-white: #221b17;
+
+    --color-stone-50:  #2c2420; /* pressed state on a card */
+    --color-stone-100: #2c2420; /* chips, file picker button */
+    --color-stone-200: #372e29; /* progress tracks, cover placeholders, rules */
+    --color-stone-300: #52463f; /* dashed empty-state borders, chevrons */
+    --color-stone-400: #857a73; /* placeholders, quiet captions */
+    --color-stone-500: #a49a93; /* secondary text */
+    --color-stone-600: #bab0a9;
+    --color-stone-700: #d4cbc4; /* form labels, tertiary button text */
+    --color-stone-800: #e6ded8;
+    --color-stone-900: #f6f2ed; /* primary text, and the inverted pill fill */
+    --color-stone-950: #ffffff; /* only ever used at 5-10% for hairlines */
+
+    /* The 600/700 end brightens so fills and links carry on a dark page; the
+       50/100/200 end darkens so tinted panels still read as panels. */
+    --color-accent-50:  #2a1d0e;
+    --color-accent-100: #5b3407;
+    --color-accent-200: #6d4715;
+    --color-accent-600: #eda43a;
+    --color-accent-700: #f7b95e;
+    --color-accent-800: #f5c27c;
+    --color-accent-900: #fadfb4;
+
+    --color-emerald-50:  #0d2419;
+    --color-emerald-200: #1f5340;
+    --color-emerald-700: #5cc79a;
+    --color-emerald-800: #6ee0ae;
+    --color-emerald-900: #b7f2d5;
+
+    --color-red-50:  #2a1315;
+    --color-red-200: #5e2429;
+    --color-red-600: #ff8a85;
+    --color-red-900: #ffcac7;
+  }
+
+  /* Tailwind inlines shadow colors at build time, so --shadow-cover can't be
+     swapped from :root the way the palette can. The warm brown reads as mud
+     on a dark page; black at a higher alpha keeps the covers lifted. */
+  .shadow-cover {
+    box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.4);
   }
 }
 
