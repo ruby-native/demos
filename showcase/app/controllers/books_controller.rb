@@ -47,7 +47,7 @@ class BooksController < ApplicationController
 
   def destroy
     @book.destroy
-    redirect_to books_path, status: :see_other
+    recede_or_redirect_to books_path, status: :see_other
   end
 
   def change_status
