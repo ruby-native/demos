@@ -13,6 +13,9 @@
 
   <body class="h-full bg-surface dark:bg-surface-dark text-stone-900 dark:text-stone-100">
     <%= native_tabs_tag(enabled: user_signed_in? || params[:app] == "review") %>
+    <%# Unconditional on purpose: "" is how sign-out is stated, and this is the
+        always-tabs app where a visibility heuristic could never catch it. %>
+    <%= native_identity_tag current_user&.id %>
     <%= native_push_tag if user_signed_in? %>
     <%= render "shared/navbar" unless native_app? %>
 

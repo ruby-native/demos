@@ -7,6 +7,7 @@ module InertiaSharedData
         flash: {notice: flash.notice, alert: flash.alert},
         current_user: current_user&.slice(:id, :email, :name),
         user_signed_in: user_signed_in?,
+        native_identity: helpers.native_identity_token(current_user&.id),
         title: @page_title
       }
     end

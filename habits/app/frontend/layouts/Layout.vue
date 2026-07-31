@@ -11,6 +11,8 @@ const userSignedIn = computed(() => page.props.user_signed_in)
 
 <template>
   <div class="min-h-screen bg-gray-50">
+    <!-- The identity element lives in the entrypoint's IdentityLayout wrapper,
+         not here: a page that opts out of this layout must still carry it. -->
     <NativeTabs v-if="userSignedIn" />
     <Navbar />
     <div class="pt-12 native-inset">

@@ -26,6 +26,9 @@
         sign-out, which restarts the app at its entry point. See todos/show for
         the pattern. %>
     <%= native_tabs_tag if authenticated? && !content_for?(:hide_native_tabs) %>
+    <%# Unconditional on purpose: the signed-out page emitting "" is how the
+        app learns about sign-out. Never gate this on auth. %>
+    <%= native_identity_tag Current.user&.id %>
 
     <main class="page native-inset">
       <%= yield %>
