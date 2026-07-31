@@ -7,8 +7,11 @@
 
 <%# Deliberate test affordance: signing out from a tab-less page is the
     identity signal's flagship case (no visibility transition), and this is
-    the only page that hides the tab bar. The UI suites depend on it. %>
-<%= button_to "Sign out", session_path, method: :delete, id: "todo-sign-out" %>
+    the only page that hides the tab bar. The UI suites depend on it.
+    Hidden from screenshot sessions so docs captures stay clean. %>
+<% unless ruby_native_screenshot_session? %>
+  <%= button_to "Sign out", session_path, method: :delete, id: "todo-sign-out" %>
+<% end %>
 
 <div class="detail">
   <% if @todo.due_at %>
