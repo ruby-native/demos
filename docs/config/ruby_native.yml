@@ -24,6 +24,7 @@ tabs:
     icons:
       ios: checkmark.circle
       android: check_circle
+    eager: true
   - title: Profile
     path: /profile
     icon: person

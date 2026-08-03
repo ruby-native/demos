@@ -20,6 +20,16 @@
 
 <p><a id="push-link" href="<%= testing_push_path %>">Push permission</a></p>
 
+<%# Visible only while native toggles body.can-go-back, so push a page to see it. %>
+<style>
+  #can-go-back { display: none; }
+  body.can-go-back #can-go-back { display: block; }
+</style>
+<p id="can-go-back">Can go back</p>
+
+<%# Backgrounding the app and switching tabs must both pause this. %>
+<p><audio id="testing-audio" src="/testing-audio.m4a" controls loop></audio></p>
+
 <script>
   (function() {
     var query = window.matchMedia("(prefers-color-scheme: dark)");

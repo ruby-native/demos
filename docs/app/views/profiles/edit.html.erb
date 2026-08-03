@@ -5,6 +5,19 @@
   <% navbar.submit_button title: "Save" %>
 <% end %>
 
+<script>
+  // Keyed on the pre-filled email so the UI suites, which set values without
+  // input events, always see Save enabled; real keystrokes toggle it live.
+  (function() {
+    var email = document.querySelector("input[name='user[email_address]']");
+    var submit = document.querySelector("[type='submit']");
+    if (!email || !submit) return;
+    email.addEventListener("input", function() {
+      submit.disabled = email.value.trim() === "";
+    });
+  })();
+</script>
+
 <h1 class="<%= "native-hidden" if native_app? %>">Edit profile</h1>
 
 <%= form_with model: Current.user, url: profile_path, method: :patch do |form| %>

@@ -8,6 +8,7 @@ appearance:
   background_color:
     light: "#FAF7F2"
     dark: "#1C1410"
+  landscape: true
 
 tabs:
   - title: Menu
