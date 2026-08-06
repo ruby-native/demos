@@ -22,10 +22,15 @@
 <% end %>
 
 <% if flash[:celebrate] %>
-  <div class="mx-5 mt-5 rounded-2xl bg-emerald-50 ring-1 ring-emerald-200 p-5 text-center">
-    <p class="font-display text-xl font-semibold text-emerald-900 text-balance">You finished <%= flash[:celebrate] %></p>
-    <p class="mt-1 text-[0.9375rem] text-emerald-700">That's one more for your year.</p>
-  </div>
+  <% if native_app? %>
+    <%= native_toast_tag "You finished #{flash[:celebrate]}",
+          icons: { ios: "party.popper.fill", android: "celebration" } %>
+  <% else %>
+    <div class="mx-5 mt-5 rounded-2xl bg-emerald-50 ring-1 ring-emerald-200 p-5 text-center">
+      <p class="font-display text-xl font-semibold text-emerald-900 text-balance">You finished <%= flash[:celebrate] %></p>
+      <p class="mt-1 text-[0.9375rem] text-emerald-700">That's one more for your year.</p>
+    </div>
+  <% end %>
   <%= native_review_tag %>
 <% end %>
 

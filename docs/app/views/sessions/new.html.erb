@@ -4,7 +4,8 @@
   <% if flash[:alert] %>
     <p style="color: var(--danger); margin-bottom: 1rem;"><%= flash[:alert] %></p>
   <% end %>
-  <% if flash[:notice] %>
+  <%# The layout toasts notices in the app, so inline is web-only or it doubles. %>
+  <% if flash[:notice] && !native_app? %>
     <p style="color: var(--accent); margin-bottom: 1rem;"><%= flash[:notice] %></p>
   <% end %>
 

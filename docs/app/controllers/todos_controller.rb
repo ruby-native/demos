@@ -35,7 +35,7 @@ class TodosController < ApplicationController
 
   def complete
     @todo.update!(completed_at: Time.current)
-    redirect_back_or_to inbox_path
+    redirect_back_or_to inbox_path, notice: "Completed “#{@todo.title}”"
   end
 
   def uncomplete

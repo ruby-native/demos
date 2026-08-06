@@ -25,7 +25,12 @@
     <%= native_overscroll_tag(top: "var(--color-surface)") %>
 
     <main class="native-inset pb-10">
-      <%= render "shared/flash" %>
+      <% if native_app? %>
+        <%= native_toast_tag flash[:notice] %>
+        <%= render "shared/flash", keys: :alert %>
+      <% else %>
+        <%= render "shared/flash" %>
+      <% end %>
       <%= yield %>
     </main>
   </body>

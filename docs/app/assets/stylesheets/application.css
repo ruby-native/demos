@@ -83,6 +83,7 @@ ul.todos {
   list-style: none;
   padding: 0;
   margin: 0;
+  margin-top: 10px;
   background: var(--surface);
   border-radius: var(--radius);
   overflow: hidden;
@@ -98,7 +99,11 @@ ul.todos li {
 
 ul.todos li:first-child { border-top: 0; }
 
-ul.todos li:hover { background: var(--surface-2); }
+/* Hover only on devices that can hover: a touch tap otherwise leaves the
+   row stuck in its hover background until the next touch. */
+@media (hover: hover) {
+  ul.todos li:hover { background: var(--surface-2); }
+}
 
 .row-status-form {
   margin: 0;

@@ -30,6 +30,14 @@
 <%# Backgrounding the app and switching tabs must both pause this. %>
 <p><audio id="testing-audio" src="/testing-audio.m4a" controls loop></audio></p>
 
+<%# Toast variants through the JS API, so this page also covers that path.
+    No-ops in a browser. The 30s one holds still for framing screenshots. %>
+<p><button id="toast-default" onclick="RubyNative.toast('Saved.')">Toast</button></p>
+<p><button id="toast-icon" onclick="RubyNative.toast({ message: 'You muted notifications for GitHub.', icon: <%= native_platform == "android" ? "'notifications_off'" : "'bell.slash.fill'" %> })">Toast with icon</button></p>
+<p><button id="toast-no-icon" onclick="RubyNative.toast({ message: 'Preferences saved.', icon: false })">Toast without icon</button></p>
+<p><button id="toast-system" onclick="RubyNative.toast({ message: 'Back online.', appearance: 'system' })">Toast system appearance</button></p>
+<p><button id="toast-long" onclick="RubyNative.toast({ message: 'Notifications stay on for at least one monitor. Unmute another monitor before muting this one.', duration: 30 })">Toast long, 30s</button></p>
+
 <script>
   (function() {
     var query = window.matchMedia("(prefers-color-scheme: dark)");
