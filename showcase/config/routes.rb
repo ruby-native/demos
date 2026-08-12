@@ -14,6 +14,8 @@ Rails.application.routes.draw do
   end
 
   get "discover", to: "pages#discover"
+  get "polish/with",    to: "polish#with",    as: :polish_with
+  get "polish/without", to: "polish#without", as: :polish_without
   get "stats",    to: "pages#stats"
   get "profile",  to: "pages#profile"
 

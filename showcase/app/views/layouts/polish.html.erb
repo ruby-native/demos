@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html class="h-full">
+  <head>
+    <title><%= content_for(:title) || "Polish" %></title>
+    <%# No maximum-scale=1 here; it would mask the input-zoom comparison. %>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="turbo-cache-control" content="no-cache">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :ruby_native %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-dvh bg-surface text-stone-900 font-sans antialiased">
+    <%= native_tabs_tag(enabled: authenticated?) %>
+    <%= native_overscroll_tag(top: "var(--color-surface)") %>
+
+    <main class="native-inset pb-10">
+      <%= yield %>
+    </main>
+  </body>
+</html>

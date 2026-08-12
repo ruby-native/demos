@@ -1,0 +1,45 @@
+<% content_for :title, "With fixes" %>
+
+<style>
+  @media (hover: hover) and (pointer: fine) {
+    .polish-chip:hover {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+    }
+  }
+
+  .polish-chip, .polish-button, .polish-counter {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .polish-chip:active {
+    background: #d97706;
+    border-color: #d97706;
+    color: #fff;
+  }
+
+  .polish-button:active, .polish-counter:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+
+  .polish-input { font-size: 16px; }
+
+  .polish-track { touch-action: pan-y; }
+</style>
+
+<%= render "playground", fixed: true %>
+
+<script>
+  // iOS Safari delays :active on touch unless the document has a touch listener.
+  if (!document.documentElement.dataset.polishTouch) {
+    document.documentElement.dataset.polishTouch = "true";
+    document.addEventListener("touchstart", () => {}, { passive: true });
+  }
+</script>
+

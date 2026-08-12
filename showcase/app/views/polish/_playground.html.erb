@@ -1,0 +1,193 @@
+<style>
+  .polish-button, .polish-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.625rem;
+    background: #d97706;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+
+  .polish-chip {
+    display: inline-flex;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    background: #fff;
+    border: 1px solid #e7e5e4;
+    color: #44403c;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s ease;
+  }
+
+  .polish-input {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid #d6d3d1;
+    border-radius: 0.625rem;
+    background: #fff;
+  }
+
+  .polish-viewport { overflow: hidden; }
+
+  .polish-track {
+    display: flex;
+    gap: 0.75rem;
+    will-change: transform;
+  }
+
+  .polish-card {
+    flex: 0 0 38%;
+    aspect-ratio: 2 / 3;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .polish-card:nth-child(5n+1) { background: #b45309; }
+  .polish-card:nth-child(5n+2) { background: #44403c; }
+  .polish-card:nth-child(5n+3) { background: #166534; }
+  .polish-card:nth-child(5n+4) { background: #1e40af; }
+  .polish-card:nth-child(5n+5) { background: #9f1239; }
+</style>
+
+<section class="pt-6 px-5">
+  <p class="text-[0.6875rem] font-semibold tracking-wider uppercase text-accent-700">Mobile CSS polish</p>
+  <h1 class="font-display text-2xl font-semibold text-stone-900 mt-1"><%= fixed ? "With the fixes" : "Without the fixes" %></h1>
+  <p class="text-[0.9375rem] text-stone-600 mt-2">
+    Six touch gotchas on one page, <%= fixed ? "each patched with a line or two of CSS." : "exactly as a desktop-first page ships them." %>
+  </p>
+  <%= link_to fixed ? "Switch to the broken page" : "Switch to the fixed page",
+        fixed ? polish_without_path : polish_with_path,
+        class: "inline-flex mt-3 text-[0.9375rem] font-semibold text-accent-700 underline underline-offset-4" %>
+</section>
+
+<section class="pt-8 px-5">
+  <h2 class="font-display text-lg font-semibold text-stone-900">1. Tap highlight</h2>
+  <p class="text-[0.875rem] text-stone-600 mt-1">
+    Tap each button.
+    <%= fixed ? "No gray flash, and it shrinks while pressed." : "Gray flash on iOS, and no pressed feedback of its own." %>
+  </p>
+  <div class="mt-3 flex gap-3">
+    <button type="button" class="polish-button">Add to shelf</button>
+    <button type="button" class="polish-button">Follow</button>
+  </div>
+  <p class="mt-2 text-[0.75rem] text-stone-400 font-mono">-webkit-tap-highlight-color: transparent; an :active style; an empty touchstart listener</p>
+</section>
+
+<section class="pt-8 px-5">
+  <h2 class="font-display text-lg font-semibold text-stone-900">2. Stuck hover</h2>
+  <p class="text-[0.875rem] text-stone-600 mt-1">
+    Tap a genre, then lift your finger.
+    <%= fixed ? "It only lights up while pressed." : "The hover color sticks until you tap somewhere else." %>
+  </p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <button type="button" class="polish-chip">Fiction</button>
+    <button type="button" class="polish-chip">Sci-fi</button>
+    <button type="button" class="polish-chip">Memoir</button>
+    <button type="button" class="polish-chip">History</button>
+  </div>
+  <p class="mt-2 text-[0.75rem] text-stone-400 font-mono">@media (hover: hover) and (pointer: fine)</p>
+</section>
+
+<section class="pt-8 px-5">
+  <h2 class="font-display text-lg font-semibold text-stone-900">3. Input zoom</h2>
+  <p class="text-[0.875rem] text-stone-600 mt-1">
+    Tap into the field.
+    <%= fixed ? "The page stays put. The input is 16px." : "The page zooms in and does not zoom back out. The input is 14px." %>
+  </p>
+  <div class="mt-3">
+    <input type="search" class="polish-input" placeholder="Search your shelf">
+  </div>
+  <p class="mt-2 text-[0.75rem] text-stone-400 font-mono">font-size: 16px minimum on inputs</p>
+</section>
+
+<section class="pt-8 px-5">
+  <h2 class="font-display text-lg font-semibold text-stone-900">4. Long-press selection</h2>
+  <p class="text-[0.875rem] text-stone-600 mt-1">
+    Press and hold the button.
+    <%= fixed ? "Nothing happens, like a native button." : "The label text gets selected." %>
+  </p>
+  <div class="mt-3">
+    <button type="button" class="polish-button">Mark as finished</button>
+  </div>
+  <p class="mt-2 text-[0.75rem] text-stone-400 font-mono">user-select: none; -webkit-touch-callout: none</p>
+</section>
+
+<section class="pt-8 px-5">
+  <h2 class="font-display text-lg font-semibold text-stone-900">5. Rapid taps</h2>
+  <p class="text-[0.875rem] text-stone-600 mt-1">
+    Tap the counter as fast as you can.
+    <%= fixed ? "Every tap counts." : "A quick double tap zooms the page instead of counting." %>
+  </p>
+  <div class="mt-3">
+    <button type="button" id="polish-counter" class="polish-counter">Taps: <span id="polish-counter-value">0</span></button>
+  </div>
+  <p class="mt-2 text-[0.75rem] text-stone-400 font-mono">touch-action: manipulation</p>
+</section>
+
+<section class="pt-8">
+  <div class="px-5">
+    <h2 class="font-display text-lg font-semibold text-stone-900">6. Drag the shelf</h2>
+    <p class="text-[0.875rem] text-stone-600 mt-1">
+      Drag the covers sideways, then scroll the page with a swipe that starts on them.
+      <%= fixed ? "Sideways drags move the shelf and vertical swipes still scroll the page." : "The drag fights the page scroll and keeps cancelling mid-gesture." %>
+    </p>
+  </div>
+  <div class="polish-viewport mt-3 pl-5">
+    <div class="polish-track" id="polish-track">
+      <% %w[Dune Circe Educated Beloved Dracula Persuasion Middlemarch Frankenstein].each do |title| %>
+        <div class="polish-card"><%= title %></div>
+      <% end %>
+    </div>
+  </div>
+  <p class="mt-2 px-5 text-[0.75rem] text-stone-400 font-mono">touch-action: pan-y on the gesture surface</p>
+</section>
+
+<section class="pt-10 px-5">
+  <%= link_to fixed ? "Switch to the broken page" : "Switch to the fixed page",
+        fixed ? polish_without_path : polish_with_path,
+        class: "polish-button w-full" %>
+</section>
+
+<script>
+  (() => {
+    const counter = document.getElementById("polish-counter");
+    if (counter && !counter.dataset.bound) {
+      counter.dataset.bound = "true";
+      let count = 0;
+      counter.addEventListener("click", () => {
+        document.getElementById("polish-counter-value").textContent = ++count;
+      });
+    }
+
+    const track = document.getElementById("polish-track");
+    if (track && !track.dataset.bound) {
+      track.dataset.bound = "true";
+      let startX = 0;
+      let startOffset = 0;
+      let offset = 0;
+
+      track.addEventListener("pointerdown", (event) => {
+        startX = event.clientX;
+        startOffset = offset;
+        track.setPointerCapture(event.pointerId);
+      });
+
+      track.addEventListener("pointermove", (event) => {
+        if (!track.hasPointerCapture(event.pointerId)) return;
+        const min = Math.min(0, track.parentElement.clientWidth - track.scrollWidth);
+        offset = Math.max(min, Math.min(0, startOffset + event.clientX - startX));
+        track.style.transform = `translateX(${offset}px)`;
+      });
+    }
+  })();
+</script>
