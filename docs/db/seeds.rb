@@ -20,12 +20,20 @@ dentist_due     = [ today.beginning_of_day + 20.hours, buy_milk_due + 2.hours ].
   { title: "Schedule dentist", due_at: dentist_due }
 ].each { |attrs| user.todos.create!(attrs) }
 
+# Extra Inbox rows the UI suites mutate (completed, signed out on). Seeded only
+# for test-support servers (bin/ci), so dev and screenshot databases keep the
+# curated two-row Inbox below.
+if ENV["RUBY_NATIVE_TEST_SUPPORT"]
+  [
+    { title: "Back up the laptop",  description: "Photos and the Documents folder." },
+    { title: "Reply to the landlord" }
+  ].each { |attrs| user.todos.create!(attrs) }
+end
+
 [
   { title: "Renew passport",           due_at: today + 5.days },
   { title: "Cancel old gym membership" },
-  { title: "Plan weekend trip",        description: "Look into Bend or the coast." },
-  { title: "Reply to the landlord" },
-  { title: "Back up the laptop",       description: "Photos and the Documents folder." }
+  { title: "Plan weekend trip",        description: "Look into Bend or the coast." }
 ].each { |attrs| user.todos.create!(attrs) }
 
 [

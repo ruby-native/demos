@@ -12,15 +12,6 @@ module ApplicationHelper
     end
   end
 
-  def chevron_icon
-    content_tag(:span, class: "chevron", "aria-hidden": "true") do
-      tag.svg(
-        tag.path(d: "M9 6l6 6-6 6", stroke_linecap: "round", stroke_linejoin: "round"),
-        viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", stroke_width: 2
-      )
-    end
-  end
-
   def due_chip(due_at)
     return "" unless due_at
     label =

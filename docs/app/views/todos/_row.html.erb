@@ -6,6 +6,7 @@
           method: :patch,
           form: { class: "row-status-form" },
           class: "row-status-button",
+          id: dom_id(todo, :status),
           aria: { label: "Reopen #{todo.title}" },
           data: native_haptic_data(:impact) do %>
       <%= status_icon(todo) %>
@@ -15,6 +16,7 @@
           method: :patch,
           form: { class: "row-status-form" },
           class: "row-status-button",
+          id: dom_id(todo, :status),
           aria: { label: "Complete #{todo.title}" },
           data: native_haptic_data(:success) do %>
       <%= status_icon(todo) %>
@@ -33,6 +35,20 @@
     <% unless todo.completed? %>
       <%= due_chip(todo.due_at) %>
     <% end %>
-    <%= chevron_icon %>
+    <span id="<%= dom_id(todo, :menu) %>" class="row-menu" aria-hidden="true">&#8942;</span>
   <% end %>
+
+  <%# The row's native menu, anchored to its &#8942;. Selections click the row's
+      own forms; on the web the glyph just rides the row link like the chevron
+      it replaced. %>
+  <%= native_menu_tag anchor: "##{dom_id(todo, :menu)}" do |menu| %>
+    <% if todo.completed? %>
+      <% menu.item "Reopen", click: "##{dom_id(todo, :status)}", icons: { ios: "arrow.uturn.backward", android: "undo" } %>
+    <% else %>
+      <% menu.item "Complete", click: "##{dom_id(todo, :status)}", icons: { ios: "checkmark.circle", android: "check_circle" } %>
+    <% end %>
+    <% menu.item "Edit", href: edit_todo_path(todo), icons: { ios: "pencil", android: "edit" } %>
+    <% menu.item "Delete", click: "##{dom_id(todo, :delete)}", icons: { ios: "trash", android: "delete" }, destructive: true %>
+  <% end %>
+  <%= button_to "Delete", todo_path(todo), method: :delete, id: dom_id(todo, :delete), form: { hidden: true } %>
 </li>

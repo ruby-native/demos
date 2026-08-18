@@ -7,9 +7,10 @@
 
 <%# Deliberate test affordance: signing out from a tab-less page is the
     identity signal's flagship case (no visibility transition), and this is
-    the only page that hides the tab bar. The UI suites depend on it.
-    Hidden from screenshot sessions so docs captures stay clean. %>
-<% unless ruby_native_screenshot_session? %>
+    the only page that hides the tab bar. The UI suites depend on it, so it
+    renders only on test-support servers (bin/ci), never in normal dev or
+    screenshot sessions. %>
+<% if ENV["RUBY_NATIVE_TEST_SUPPORT"] && !ruby_native_screenshot_session? %>
   <%= button_to "Sign out", session_path, method: :delete, id: "todo-sign-out" %>
 <% end %>
 
@@ -29,4 +30,26 @@
   <% if @todo.description.present? %>
     <p class="detail-description"><%= @todo.description %></p>
   <% end %>
+
+  <% if native_app? %>
+    <button id="todo-menu-button" class="btn secondary" type="button" aria-label="More">&#8942;</button>
+  <% end %>
 </div>
+
+<%= native_menu_tag anchor: "#todo-menu-button" do |menu| %>
+  <% if @todo.completed? %>
+    <% menu.item "Reopen", click: "#menu-reopen-button", icon: "arrow.uturn.backward", icons: { android: "undo" } %>
+  <% else %>
+    <% menu.item "Complete", click: "#menu-complete-button", icon: "checkmark.circle", icons: { android: "check_circle" } %>
+  <% end %>
+  <% menu.item "Edit", href: edit_todo_path(@todo), icon: "pencil", icons: { android: "edit" } %>
+  <% menu.item "Delete", click: "#menu-delete-button", icon: "trash", icons: { android: "delete" }, destructive: true %>
+<% end %>
+
+<%# The menu items click these; hidden forms so the web page looks unchanged. %>
+<% if @todo.completed? %>
+  <%= button_to "Reopen", uncomplete_todo_path(@todo), method: :patch, id: "menu-reopen-button", form: { hidden: true } %>
+<% else %>
+  <%= button_to "Complete", complete_todo_path(@todo), method: :patch, id: "menu-complete-button", form: { hidden: true } %>
+<% end %>
+<%= button_to "Delete", todo_path(@todo), method: :delete, id: "menu-delete-button", form: { hidden: true } %>

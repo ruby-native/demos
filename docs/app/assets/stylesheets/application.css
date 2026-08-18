@@ -192,13 +192,14 @@ ul.todos li:first-child { border-top: 0; }
   .due-chip.overdue { background: #3f1d1d; color: #fca5a5; }
 }
 
-.chevron {
+.row-menu {
   flex: 0 0 auto;
   color: var(--muted);
-  display: inline-flex;
+  font-size: 20px;
+  line-height: 1;
+  padding: 10px 6px;
+  margin: -10px -6px;
 }
-
-.chevron svg { width: 16px; height: 16px; display: block; }
 
 /* Floating action button (web fallback) */
 

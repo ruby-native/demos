@@ -16,9 +16,26 @@
       <% menu.item "Move back to reading", click: "#status-reading", icons: { ios: "book", android: "menu_book" } %>
       <% menu.item "Move to want to read", click: "#status-want", icons: { ios: "bookmark", android: "bookmark" } %>
     <% end %>
-    <% menu.item "Delete", click: "#delete-book", icons: { ios: "trash", android: "delete" } %>
+    <% menu.item "Delete", click: "#delete-book", icons: { ios: "trash", android: "delete" }, destructive: true %>
   <% end %>
   <% navbar.share_button %>
+<% end %>
+
+<%# Tapping the status pill opens the same status moves as a native menu
+    anchored to the pill, the in-content sibling of the navbar menu above.
+    Same hidden button_to targets, no extra routes. %>
+<%= native_menu_tag anchor: "#status-pill" do |menu| %>
+  <% if @book.want_to_read? %>
+    <% menu.item "Start reading", click: "#status-reading", icons: { ios: "book", android: "menu_book" } %>
+    <% menu.item "Mark as finished", click: "#status-finished", icons: { ios: "checkmark.circle", android: "check_circle" } %>
+  <% elsif @book.currently_reading? %>
+    <% menu.item "Update progress", href: edit_progress_book_path(@book), icons: { ios: "book", android: "menu_book" } %>
+    <% menu.item "Mark as finished", click: "#status-finished", icons: { ios: "checkmark.circle", android: "check_circle" } %>
+    <% menu.item "Move to want to read", click: "#status-want", icons: { ios: "bookmark", android: "bookmark" } %>
+  <% else %>
+    <% menu.item "Move back to reading", click: "#status-reading", icons: { ios: "book", android: "menu_book" } %>
+    <% menu.item "Move to want to read", click: "#status-want", icons: { ios: "bookmark", android: "bookmark" } %>
+  <% end %>
 <% end %>
 
 <% if flash[:celebrate] %>
@@ -56,7 +73,7 @@
   <p class="text-[1.0625rem] text-stone-500 text-center mt-2"><%= @book.author %></p>
 
   <div class="mt-5 flex justify-center">
-    <span class="inline-flex items-center gap-1.5 rounded-full <%= status_styles[:bg] %> ring-1 <%= status_styles[:ring] %> px-3.5 py-1.5 text-[0.9375rem] font-semibold <%= status_styles[:fg] %>">
+    <span id="status-pill" class="inline-flex items-center gap-1.5 rounded-full <%= status_styles[:bg] %> ring-1 <%= status_styles[:ring] %> px-3.5 py-1.5 text-[0.9375rem] font-semibold <%= status_styles[:fg] %>">
       <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="size-4"><%== status_icon %></svg>
       <%= @book.status_label %>
     </span>

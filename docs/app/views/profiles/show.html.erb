@@ -1,12 +1,9 @@
 <% content_for :title, "Profile" %>
 
 <%= native_navbar_tag("Profile") do |navbar| %>
-  <%# Leading shows here because Profile is a tab root; pushing Edit profile swaps it for the back button. %>
-  <% navbar.button icon: "gearshape", icons: { android: "settings" }, position: :leading, href: edit_profile_path %>
-  <% navbar.share_button icons: { android: "share" } %>
   <% navbar.button icon: "ellipsis.circle", icons: { android: "more_vert" } do |menu| %>
     <% menu.item "Edit profile", href: edit_profile_path, icon: "pencil", icons: { android: "edit" } %>
-    <% menu.item "Sign out", click: "#sign-out-button", icon: "rectangle.portrait.and.arrow.right", icons: { android: "logout" } %>
+    <% menu.item "Sign out", click: "#sign-out-button", icon: "rectangle.portrait.and.arrow.right", icons: { android: "logout" }, destructive: true %>
   <% end %>
 <% end %>
 <%= native_badge_tag(tab: Current.user.todos.pending.count) %>
