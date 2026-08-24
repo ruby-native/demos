@@ -1,0 +1,21 @@
+<%# Deliberate test affordance: an account switch done the way a real app does
+    one, an XHR followed by a same-URL Turbo replace. `identity` changes while
+    `tabs` never moves, which no other page in the demo produces and which only
+    the identity signal can act on. Rendered only on test-support servers
+    (bin/ci), never in normal dev or screenshot sessions. %>
+<% if ENV["RUBY_NATIVE_TEST_SUPPORT"] && !ruby_native_screenshot_session? %>
+  <div class="btn-row">
+    <button type="button" id="xhr-switch-account" class="btn secondary">Switch account</button>
+  </div>
+  <script>
+    document.getElementById("xhr-switch-account").addEventListener("click", function() {
+      fetch("<%= testing_switch_account_path %>", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "X-CSRF-Token": document.querySelector("meta[name=csrf-token]").content }
+      }).then(function() {
+        Turbo.visit(window.location.href, { action: "replace" })
+      })
+    })
+  </script>
+<% end %>

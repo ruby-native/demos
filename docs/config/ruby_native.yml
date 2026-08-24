@@ -6,6 +6,20 @@ appearance:
   background_color:
     light: "#f2f2f7"
     dark: "#000000"
+<% if ENV["RUBY_NATIVE_BRANDED_BAR"] %>
+  # A dark branded bar on Android, which is what appearance.android exists for.
+  # Comment out either foreground_color to see what the bars look like without
+  # one: the icons and labels stay on the light Material theme and go nearly
+  # unreadable against this background. Env-gated so the UI suites and the docs
+  # recordings keep the default neutral chrome.
+  android:
+    navbar:
+      background_color: "#34364B"
+      foreground_color: "#FFFFFF"
+    tab_bar:
+      background_color: "#34364B"
+      foreground_color: "#FFFFFF"
+<% end %>
 
 tabs:
   - title: Today

@@ -7,6 +7,13 @@ Rails.application.routes.draw do
   # prompt. The prompt is one-shot per install, so any other test that landed
   # on a page carrying native_push_tag would consume it first.
   get "testing/push", to: "testing#push", as: :testing_push
+  # Switches the session between the two seeded accounts without a full-page
+  # navigation, which is what lets the UI suites change `identity` while `tabs`
+  # never moves. Drawn only on test-support servers (bin/ci) — it would be an
+  # account-takeover endpoint anywhere else.
+  if ENV["RUBY_NATIVE_TEST_SUPPORT"]
+    post "testing/switch_account", to: "testing#switch_account", as: :testing_switch_account
+  end
 
   get "today", to: "today#index", as: :today
   get "inbox", to: "inbox#index", as: :inbox

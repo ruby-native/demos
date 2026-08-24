@@ -7,6 +7,8 @@
 
 <h1 class="<%= "native-hidden" if native_app? %>">Inbox</h1>
 
+<%= render "shared/switch_account" %>
+
 <% if @todos.any? %>
   <ul class="todos">
     <%= render partial: "todos/row", collection: @todos, as: :todo %>
