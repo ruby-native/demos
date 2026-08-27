@@ -1,5 +1,9 @@
 <% content_for :title, shot_value(:navbar) || "New todo" %>
 
+<%# A list or form shot is the first screen, never pushed. Without this the
+    web view's back list still holds the app's entry page and Android draws a
+    back arrow the shipped captures don't have. %>
+<%= native_presentation_tag :root %>
 <%= form_with model: @todo, url: "#" do |form| %>
   <div class="field">
     <%= form.label :title %>
