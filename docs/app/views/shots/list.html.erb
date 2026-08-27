@@ -1,0 +1,5 @@
+<% content_for :title, shot_value(:navbar) || "Shot" %>
+
+<ul class="todos">
+  <%= render partial: "shots/row", collection: @todos, as: :todo %>
+</ul>

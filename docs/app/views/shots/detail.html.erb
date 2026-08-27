@@ -1,0 +1,15 @@
+<% content_for :title, @todo.title %>
+
+<% if shot?(:back_button) %>
+  <header class="detail-header">
+    <%= native_back_button_tag %>
+  </header>
+<% end %>
+
+<div class="detail">
+  <h1 class="detail-title"><%= @todo.title %></h1>
+
+  <% if @todo.description.present? %>
+    <p class="detail-description"><%= @todo.description %></p>
+  <% end %>
+</div>

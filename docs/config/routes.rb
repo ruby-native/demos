@@ -15,6 +15,14 @@ Rails.application.routes.draw do
     post "testing/switch_account", to: "testing#switch_account", as: :testing_switch_account
   end
 
+  # Capture-only surface for the docs screenshots. Never drawn alongside the
+  # test surfaces above: a capture must not be able to show one.
+  if Rails.env.development? && !ENV["RUBY_NATIVE_TEST_SUPPORT"]
+    get "shots/list",   to: "shots#list",   as: :shot_list
+    get "shots/detail", to: "shots#detail", as: :shot_detail
+    get "shots/form",   to: "shots#form",   as: :shot_form
+  end
+
   get "today", to: "today#index", as: :today
   get "inbox", to: "inbox#index", as: :inbox
   # The title-menu switcher's second entry. A stub that reuses the inbox list;

@@ -22,7 +22,78 @@ email:    joe@masilotti.com
 password: password123
 ```
 
+## Shot surface
+
+Docs screenshots are captured from `/shots/list`, `/shots/detail`, and
+`/shots/form`, not from the product pages below. Every native element on those
+three is **off** unless a query param turns it on, so a capture shows the one
+feature its docs page documents and nothing else. The URL is the whole recipe,
+which means adding a screenshot never means editing Ruby.
+
+```
+/shots/list?tabs=1&navbar=Today
+/shots/list?fab=1&navbar=Today
+/shots/detail?back_button=1
+/shots/form?navbar=New+todo&form=1&submit=Save
+```
+
+Don't compose these by hand. The platform app has a builder at `/dev/screenshots`
+with a preset per docs shot, a toggle per param, a live URL, and a Run button
+that stages the result on a booted simulator. The presets live in
+`platform/docs/screenshots.yml`, which is the manifest of record.
+
+| Param | Renders |
+|---|---|
+| `tabs=1` | `native_tabs_tag` |
+| `navbar=Today` | `native_navbar_tag("Today")`. Omit for a title-less bar. |
+| `segments=Today,Upcoming,Anytime` | Navbar segments, first selected |
+| `menu=Edit profile:pencil,Sign out:logout!` | Ellipsis navbar menu |
+| `title_menu=Inbox:tray,Archive:archivebox` | Title dropdown, first selected, `action: :replace` |
+| `button=pencil` | Trailing navbar icon button |
+| `share=1` | Navbar share button |
+| `submit=Save` | Navbar submit button |
+| `fab=1` | `native_fab_tag` |
+| `badge=3` | `native_badge_tag(tab: 3)` |
+| `back_button=1` | `native_back_button_tag` in a web header |
+| `toast=Marked as done` | `native_toast_tag` |
+| `form=1` | `native_form_tag` |
+| `keyboard=toolbar` \| `keyboard=hidden` | Autofocuses the first field. `hidden` also emits the toolbar-off signal. |
+| `content_menu=Complete:checkmark.circle,Delete:trash!` | `native_menu_tag` on every row |
+| `open=content_menu` | Clicks the first in-content menu anchor after load, so the shot shows the menu open |
+
+Menu entries are `Title`, `Title:icon`, or `Title:icon!` for a destructive one.
+Icons are SF Symbol names; `ShotsHelper::ANDROID_ICONS` maps them to Material
+names, because an SF Symbol renders as a missing glyph box on Android.
+
+Routed in development only, and never when `RUBY_NATIVE_TEST_SUPPORT` is set,
+so a capture can never show a test surface. Sign-in is skipped: the pages read
+the seeded user directly.
+
+The list and detail screens render two named seeded todos
+(`ShotsController::ROWS`) rather than "the first two", so reordering the seeds
+can't silently reshoot every capture. Nothing on these screens derives from
+`Date.current`, which is why there are no due chips: a capture has to render
+identically whenever it runs.
+
+`open=content_menu` works because RubyNative.js opens an in-content menu from an
+ordinary click listener with no `isTrusted` check, so the page can click its own
+anchor. Navbar and title menus have no such path: those live on real bar buttons
+and still need a native tap.
+
+The back button is forced visible in CSS rather than by setting `can-go-back` on
+the body. That class is owned by the native side (`RubyNative.setCanGoBack`), so
+a deep-linked shot, which has no history to pop, gets it stripped right after
+load.
+
+Detail shots are staged behind `/shots/list`, which the driver walks first. The
+nav bar's own back button is decided from the real `WKWebView` back list, so
+nothing the page does can conjure it; only an actual previous page can. See
+`Docs::Shots::WARMUP` in the platform app.
+
 ## What lives where
+
+The product pages below are what the UI test suites run against. They are no
+longer the capture target; see the shot surface above.
 
 | Doc page | Where in the app |
 |---|---|

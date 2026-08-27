@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Shot" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :ruby_native, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%# No native_identity_tag on purpose. These pages have no session, so it
+        would report "" and read as a sign-out, which tears the app back to its
+        entry point. RubyNative.js omits identity entirely when the element is
+        absent, which is what a capture wants. %>
+    <%= native_tabs_tag if shot?(:tabs) %>
+    <%= native_badge_tag(tab: shot_value(:badge).to_i) if shot?(:badge) %>
+    <%= native_fab_tag(icons: shot_icons("plus"), href: "#") if shot?(:fab) %>
+    <%= native_form_tag if shot?(:form) %>
+    <%= native_keyboard_tag(toolbar: false) if shot_value(:keyboard) == "hidden" %>
+    <%= native_toast_tag(shot_value(:toast)) if shot?(:toast) %>
+
+    <% if shot_navbar? %>
+      <%= native_navbar_tag(shot_value(:navbar)) do |navbar| %>
+        <% shot_list(:segments).each_with_index do |title, index| %>
+          <% navbar.segment title, href: "#", selected: index.zero? %>
+        <% end %>
+        <% navbar.button icons: shot_icons(shot_value(:button)), href: "#" if shot?(:button) %>
+        <% navbar.share_button if shot?(:share) %>
+        <% navbar.submit_button title: shot_value(:submit) if shot?(:submit) %>
+        <% if shot?(:menu) %>
+          <% navbar.button icons: shot_icons("ellipsis.circle") do |menu| %>
+            <% shot_menu_items(:menu).each do |item| %>
+              <% menu.item item[:title], href: "#", icons: shot_icons(item[:icon]), destructive: item[:destructive] %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <% if shot?(:title_menu) %>
+          <% navbar.button position: :title do |menu| %>
+            <% shot_menu_items(:title_menu).each_with_index do |item, index| %>
+              <% menu.item item[:title], href: "#", action: :replace, icons: shot_icons(item[:icon]), selected: index.zero? %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <main class="page native-inset">
+      <%= yield %>
+    </main>
+
+    <% if shot_value(:open) == "content_menu" %>
+      <%# RubyNative.js opens an in-content menu from an ordinary click listener
+          with no isTrusted check, so a synthetic click stages the open state
+          without a native tap. Navbar and title menus have no such path: those
+          live on real bar buttons. %>
+      <script>
+        window.addEventListener("load", function() {
+          var signal = document.querySelector("[data-native-anchor]");
+          if (!signal) return;
+          var anchor = document.querySelector(signal.getAttribute("data-native-anchor"));
+          if (anchor) setTimeout(function() { anchor.click(); }, 400);
+        });
+      </script>
+    <% end %>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+<% content_for :title, shot_value(:navbar) || "New todo" %>
+
+<%= form_with model: @todo, url: "#" do |form| %>
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, autofocus: shot?(:keyboard) %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, "Notes" %>
+    <%= form.text_area :description %>
+  </div>
+
+  <%= form.submit "Save", class: "native-hidden" %>
+<% end %>

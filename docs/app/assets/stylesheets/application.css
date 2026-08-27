@@ -413,9 +413,13 @@ button.danger, .btn.danger {
 .detail {
   background: var(--surface);
   border-radius: var(--radius);
-  padding: 1.25rem 1.25rem 1.5rem;
+  padding: 1.25rem;
   margin-top: 0.5rem;
 }
+
+/* The last child's own bottom margin stacks on the card's padding, so the
+   card reads bottom-heavy. */
+.detail > :last-child { margin-bottom: 0; }
 
 .detail-meta {
   font-size: 0.875rem;
@@ -465,4 +469,31 @@ button.danger, .btn.danger {
   padding: 0.125rem 0.375rem;
   border-radius: 0.375rem;
   font-size: 0.8125rem;
+}
+
+/* Shot surface only: the disclosure chevron, swapped for the row menu's dots
+   when a shot turns an in-content menu on. */
+.row-chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--muted);
+}
+
+.row-chevron svg { width: 16px; height: 16px; display: block; }
+
+/* Shot surface only: the web header carrying the gem's back button. */
+.detail-header {
+  padding: 0.5rem 0 0.25rem;
+}
+
+/* display: inline because the gem hides .native-back-button until the native
+   side calls setCanGoBack(true), and a deep-linked shot has no history to pop.
+   The rest resets Android's filled Material look for a bare <button>, so the
+   paired captures agree. */
+.detail-header .native-back-button {
+  display: inline;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
 }
