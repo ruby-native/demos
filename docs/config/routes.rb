@@ -7,6 +7,9 @@ Rails.application.routes.draw do
   # prompt. The prompt is one-shot per install, so any other test that landed
   # on a page carrying native_push_tag would consume it first.
   get "testing/push", to: "testing#push", as: :testing_push
+  # A fixed full-viewport chat shell, on its own page so its `position:
+  # fixed` composer can never overlap another test's content.
+  get "testing/keyboard", to: "testing#keyboard", as: :testing_keyboard
   # Switches the session between the two seeded accounts without a full-page
   # navigation, which is what lets the UI suites change `identity` while `tabs`
   # never moves. Drawn only on test-support servers (bin/ci) — it would be an

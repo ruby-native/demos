@@ -8,6 +8,9 @@ class TestingController < ApplicationController
   def push
   end
 
+  def keyboard
+  end
+
   # Signs the demo into its other seeded account the way a real app's XHR
   # sign-in does: no redirect, no navigation, just a new session cookie. The UI
   # suites pair it with a same-URL `Turbo.visit(..., { action: "replace" })`, so

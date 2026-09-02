@@ -1,0 +1,253 @@
+<% content_for :title, "Keyboard" %>
+
+<%# The native chrome around the shell is what the keyboard has to coexist
+    with, so both pieces are switchable from the query string: the capture
+    harness and manual testing walk the same four combinations. %>
+<% show_tabs = params[:tabs] != "0" %>
+<% show_fab = params[:fab] == "1" %>
+<% content_for :hide_native_tabs, true unless show_tabs %>
+<% variant = "#{show_tabs ? "tabs" : "no-tabs"}-#{show_fab ? "fab" : "no-fab"}" %>
+
+<%= native_navbar_tag("Keyboard") %>
+<%= native_fab_tag(icons: { ios: "plus", android: "add" }, href: "#") if show_fab %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Keyboard</h1>
+
+<%# The shape from the bug report: a fixed full-viewport shell, a list that
+    scrolls inside it, and a composer pinned to the bottom. The readout sits in
+    the scrolling half so it stays visible with the keyboard up. Every number in
+    it should move the moment the keyboard opens. %>
+<div id="chat-shell" data-variant="<%= variant %>">
+  <div id="chat-log">
+    <p id="variant-label">chrome: <%= show_tabs ? "tab bar" : "no tab bar" %>, <%= show_fab ? "FAB" : "no FAB" %></p>
+
+    <p id="kb-verdict" class="idle">Keyboard closed. Tap the field below.</p>
+
+    <dl id="kb-readout">
+      <dt>layout viewport (ICB)</dt><dd id="d-icb">&ndash;</dd>
+      <dt>window.innerHeight</dt><dd id="d-inner">&ndash;</dd>
+      <dt>visualViewport.height</dt><dd id="d-vv-height">&ndash;</dd>
+      <dt>visualViewport.offsetTop</dt><dd id="d-vv-offset">&ndash;</dd>
+      <dt>resize / scroll events</dt><dd id="d-vv-events">&ndash;</dd>
+      <dt>env(keyboard-inset-height)</dt><dd id="d-kb-inset">&ndash;</dd>
+      <dt>--ruby-native-safe-area-inset-bottom</dt><dd id="d-safe-bottom">&ndash;</dd>
+      <dt>composer bottom / viewport</dt><dd id="d-composer">&ndash;</dd>
+    </dl>
+
+    <p class="hint">
+      Tap the field below. Where the keyboard reaches the web layer, these
+      numbers change and the composer stays above the keyboard. On Android
+      today nothing moves and the keyboard covers the composer.
+    </p>
+
+    <p class="variants">
+      <a id="variant-tabs-fab" href="<%= testing_keyboard_path(tabs: 1, fab: 1) %>">tabs + FAB</a>
+      <a id="variant-tabs-nofab" href="<%= testing_keyboard_path(tabs: 1, fab: 0) %>">tabs only</a>
+      <a id="variant-notabs-fab" href="<%= testing_keyboard_path(tabs: 0, fab: 1) %>">FAB only</a>
+      <a id="variant-notabs-nofab" href="<%= testing_keyboard_path(tabs: 0, fab: 0) %>">neither</a>
+    </p>
+  </div>
+
+  <div id="composer">
+    <input id="composer-input" type="text" placeholder="Message" autocomplete="off">
+    <button id="composer-send" type="button">Send</button>
+  </div>
+</div>
+
+<%# Resolves env(keyboard-inset-height) to a px length. env() can't be read
+    from JS directly, but it can be measured off a property that accepts it. %>
+<div id="kb-probe" aria-hidden="true"></div>
+
+<style>
+  #chat-shell {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    z-index: 10;
+  }
+
+  #chat-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    padding-top: calc(1rem + var(--ruby-native-safe-area-top));
+  }
+
+  #kb-verdict {
+    margin: 0 0 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+  #kb-verdict.idle { background: #f1f5f9; color: #475569; }
+  #kb-verdict.pending { background: #fef3c7; color: #92400e; }
+  #kb-verdict.seen { background: #d1fae5; color: #065f46; }
+
+  #kb-readout {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+  }
+  #kb-readout dt { color: #64748b; overflow-wrap: anywhere; }
+  #kb-readout dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  #kb-readout dd.zero { color: #b91c1c; }
+
+  #variant-label {
+    margin: 0 0 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0d9488;
+  }
+
+  .hint { margin-top: 1.25rem; font-size: 0.85rem; color: #64748b; }
+
+  .variants { margin-top: 1rem; font-size: 0.85rem; }
+  .variants a {
+    display: inline-block;
+    margin: 0 0.75rem 0.5rem 0;
+    color: #0d9488;
+    text-decoration: underline;
+  }
+
+  #composer {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    padding-bottom: calc(0.75rem + var(--ruby-native-safe-area-bottom));
+    border-top: 3px solid #0d9488;
+    background: #ecfdf5;
+  }
+  #composer-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #99f6e4;
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+  #composer-send {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #0d9488;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  #kb-probe {
+    position: absolute;
+    width: 0;
+    visibility: hidden;
+    height: env(keyboard-inset-height, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #chat-shell { background: #111827; color: #e5e7eb; }
+    #kb-readout dt, .hint { color: #94a3b8; }
+    #composer { background: #042f2e; }
+    #composer-input { background: #0f172a; color: #e5e7eb; border-color: #115e59; }
+  }
+</style>
+
+<script>
+  (function () {
+    var vv = window.visualViewport;
+    var resizes = 0;
+    var scrolls = 0;
+
+    function round(value) { return Math.round(value * 10) / 10; }
+
+    function read() {
+      var rect = document.getElementById("composer").getBoundingClientRect();
+      var probe = getComputedStyle(document.getElementById("kb-probe")).height;
+      return {
+        icb: document.documentElement.clientHeight,
+        inner: window.innerHeight,
+        vvHeight: vv ? round(vv.height) : -1,
+        vvOffset: vv ? round(vv.offsetTop) : -1,
+        resizes: resizes,
+        scrolls: scrolls,
+        kbInset: parseFloat(probe) || 0,
+        safeBottom: getComputedStyle(document.documentElement)
+          .getPropertyValue("--ruby-native-safe-area-inset-bottom").trim(),
+        composerBottom: round(rect.bottom)
+      };
+    }
+
+    function set(id, text, isZero) {
+      var el = document.getElementById(id);
+      el.textContent = text;
+      el.classList.toggle("zero", !!isZero);
+    }
+
+    function render() {
+      var d = read();
+      set("d-icb", String(d.icb));
+      set("d-inner", String(d.inner));
+      set("d-vv-height", String(d.vvHeight));
+      set("d-vv-offset", String(d.vvOffset));
+      set("d-vv-events", d.resizes + " / " + d.scrolls, d.resizes === 0 && d.scrolls === 0);
+      set("d-kb-inset", d.kbInset + "px", d.kbInset === 0);
+      set("d-safe-bottom", d.safeBottom || "not set", !d.safeBottom);
+      set("d-composer", d.composerBottom + " / " + d.inner);
+
+      // While the field is unfocused the keyboard is down, so whatever the
+      // viewport measures right now IS the closed-state baseline. Re-taking it
+      // every tick is what keeps native chrome coming or going (a tab bar
+      // appearing is worth ~100 CSS px) from being read as a keyboard.
+      var focused = document.activeElement === document.getElementById("composer-input");
+      if (!focused) baseline = d.inner;
+
+      // MIN_SIGNAL, not "any change at all": a pixel or two of jitter would
+      // otherwise read as a keyboard and make this panel lie about Android.
+      var drop = Math.max(baseline - d.inner, baseline - d.vvHeight);
+      var heard = d.kbInset > 0 ||
+        (focused && (d.vvOffset >= MIN_SIGNAL || drop >= MIN_SIGNAL));
+
+      var el = document.getElementById("kb-verdict");
+      if (heard) {
+        el.textContent = "Keyboard signal: seen, " +
+          (d.kbInset > 0 ? d.kbInset + "px from env()" : Math.round(drop) + "px off the viewport");
+        el.className = "seen";
+      } else if (focused) {
+        el.textContent = "Keyboard signal: none seen";
+        el.className = "pending";
+      } else {
+        el.textContent = "Keyboard closed. Tap the field below.";
+        el.className = "idle";
+      }
+    }
+
+    // No keyboard is anywhere near this short, and no stray resize is this tall.
+    var MIN_SIGNAL = 100;
+    var baseline = 0;
+
+    if (vv) {
+      vv.addEventListener("resize", function () { resizes++; render(); });
+      vv.addEventListener("scroll", function () { scrolls++; render(); });
+    }
+    window.addEventListener("resize", render);
+
+    // The channels above are exactly what may never fire, so poll as well.
+    // Without it a silent resize would look the same as no resize at all.
+    setInterval(render, 250);
+
+    // Read by the Android instrumented suites. Comma-joined rather than JSON
+    // so it survives evaluateJavascript's string quoting unescaped.
+    window.keyboardProbe = function () {
+      var d = read();
+      return [d.icb, d.inner, d.vvHeight, d.vvOffset, d.resizes, d.scrolls,
+              d.kbInset, d.composerBottom].join(",");
+    };
+
+    render();
+  })();
+</script>
