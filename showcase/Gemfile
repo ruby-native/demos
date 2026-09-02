@@ -41,6 +41,10 @@ gem "aws-sdk-s3", require: false
 gem "ruby_native", github: "Ruby-Native/gem", branch: "main"
 
 group :development, :test do
+  # Parses HTML and ERB together, for `ruby_native check`. Rails 8.2 ships it
+  # as an Action View dependency; on 8.1 it has to be asked for.
+  gem "herb"
+
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 
