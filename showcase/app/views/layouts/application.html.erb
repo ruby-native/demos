@@ -22,6 +22,10 @@
 
   <body class="min-h-dvh bg-surface text-stone-900 font-sans antialiased">
     <%= native_tabs_tag(enabled: authenticated?) %>
+    <%# Unconditional on purpose: "" is how sign-out is stated, and "Explore the
+        demo" signs a brand-new user in without ever leaving the tab bar. %>
+    <%= native_identity_tag(authenticated? ? Current.session.user_id : nil) %>
+    <%= native_badge_tag(tab: authenticated? ? Current.user.books.want_to_read.count : 0) %>
     <%= native_overscroll_tag(top: "var(--color-surface)") %>
 
     <main class="native-inset pb-10">

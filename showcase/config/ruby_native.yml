@@ -12,25 +12,39 @@ appearance:
     enabled: true
     spinner_color: "#FFFFFF"
     status_bar: light
+  android:
+    navbar:
+      background_color:
+        light: "#FFFBF5"
+        dark: "#171210"
+    tab_bar:
+      background_color:
+        light: "#FFFBF5"
+        dark: "#171210"
 
 tabs:
   - title: Library
+    key: library
     path: /books
     icons:
       ios: books.vertical
       android: menu_book
     auto_route: false
+    badge: true
   - title: Discover
+    key: discover
     path: /discover
     icons:
       ios: sparkles
       android: auto_awesome
   - title: Stats
+    key: stats
     path: /stats
     icons:
       ios: chart.bar
       android: bar_chart
   - title: Profile
+    key: profile
     path: /profile
     icons:
       ios: person

@@ -1,5 +1,9 @@
 <% @hide_title = true %>
 
+<%# Signing out lands here from a form submission, which is the one case
+    Advanced Mode can act on before the push commits. %>
+<%= native_presentation_tag :root %>
+
 <div class="px-6 pt-8 pb-8">
   <div class="text-center">
     <div class="inline-flex items-center justify-center size-12 rounded-2xl bg-accent-600 text-white shadow-cover" aria-hidden="true">

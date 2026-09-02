@@ -1,5 +1,7 @@
 <% content_for :title, "Profile" %>
 
+<%= native_navbar_tag "Profile" %>
+
 <div class="px-5 pt-6">
   <div class="flex items-center gap-4 p-4 rounded-2xl bg-white ring-1 ring-stone-950/5">
     <div class="size-14 rounded-full bg-accent-100 flex items-center justify-center font-display text-2xl font-semibold text-accent-800" aria-hidden="true">
@@ -22,6 +24,6 @@
           data: { turbo_confirm: "Sign out of Shelf?" } do %>
       Sign out
     <% end %>
-    <p class="mt-4 text-center text-[0.8125rem] text-stone-400">Shelf 1.0</p>
+    <p class="mt-4 text-center text-[0.8125rem] text-stone-400 tabular-nums"><%= platform_version_line %></p>
   </div>
 </section>

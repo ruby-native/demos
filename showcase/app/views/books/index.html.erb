@@ -1,19 +1,29 @@
 <%
   filter_labels = { "currently_reading" => "Currently reading", "want_to_read" => "Want to read", "finished" => "Finished" }
+  filter_icons = {
+    "currently_reading" => { ios: "book",             android: "menu_book" },
+    "want_to_read"      => { ios: "bookmark",         android: "bookmark" },
+    "finished"          => { ios: "checkmark.circle", android: "check_circle" }
+  }
+  current_label = @filter ? filter_labels[@filter] : "Library"
 %>
-<% content_for :title, @filter ? filter_labels[@filter] : "Library" %>
+<% content_for :title, current_label %>
 
-<% if @filter.nil? %>
-  <%= native_navbar_tag "Library" do |navbar| %>
-    <% navbar.button "Filter", icons: { ios: "line.3.horizontal.decrease", android: "filter_list" }, position: "leading" do |menu| %>
-      <% menu.item "Currently reading", href: root_path(filter: "currently_reading"), icons: { ios: "book",             android: "menu_book" } %>
-      <% menu.item "Want to read",      href: root_path(filter: "want_to_read"),      icons: { ios: "bookmark",         android: "bookmark" } %>
-      <% menu.item "Finished",          href: root_path(filter: "finished"),          icons: { ios: "checkmark.circle", android: "check_circle" } %>
+<%# The shelf you are on titles the bar, so the title itself is the picker.
+    action: :replace so back walks out of the library rather than back through
+    every filter the user tried. %>
+<%= native_navbar_tag current_label do |navbar| %>
+  <% navbar.button position: :title do |menu| %>
+    <% menu.item "Library", href: root_path, icons: { ios: "books.vertical", android: "menu_book" },
+         selected: @filter.nil?, action: :replace %>
+    <% filter_labels.each do |value, label| %>
+      <% menu.item label, href: root_path(filter: value), icons: filter_icons[value],
+           selected: @filter == value, action: :replace %>
     <% end %>
   <% end %>
 <% end %>
 
-<%= native_fab_tag icon: "plus", icons: { ios: "plus", android: "add" }, href: new_book_path %>
+<%= native_fab_tag icons: { ios: "plus", android: "add" }, href: new_book_path %>
 
 <% if @filter.nil? && @currently_reading.any? %>
   <section class="pt-6">

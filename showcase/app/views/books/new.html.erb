@@ -1,5 +1,9 @@
 <% content_for :title, "Add book" %>
 
+<%# One field on the screen, so the iOS previous/next/Done bar has nothing to
+    move between and only eats keyboard space. %>
+<%= native_keyboard_tag %>
+
 <%= native_navbar_tag "Add book" do |navbar| %>
   <% navbar.button "Scan", icons: { ios: "barcode.viewfinder", android: "barcode_scanner" }, click: "#scan-isbn" %>
 <% end %>
