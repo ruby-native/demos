@@ -7,10 +7,14 @@ appearance:
 tabs:
   - title: Today
     path: /today
-    icon: calendar
+    icons:
+      ios: calendar
+      android: calendar_today
   - title: Habits
     path: /habits
-    icon: list.bullet
+    icons:
+      ios: list.bullet
+      android: format_list_bulleted
   - title: Profile
     path: /profile
     icon: person
