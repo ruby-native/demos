@@ -31,6 +31,8 @@
       <dt>resize / scroll events</dt><dd id="d-vv-events">&ndash;</dd>
       <dt>env(keyboard-inset-height)</dt><dd id="d-kb-inset">&ndash;</dd>
       <dt>--ruby-native-safe-area-inset-bottom</dt><dd id="d-safe-bottom">&ndash;</dd>
+      <dt>env(safe-area-inset-top)</dt><dd id="d-env-top">&ndash;</dd>
+      <dt>env(safe-area-inset-bottom)</dt><dd id="d-env-bottom">&ndash;</dd>
       <dt>composer bottom / viewport</dt><dd id="d-composer">&ndash;</dd>
     </dl>
 
@@ -57,6 +59,8 @@
 <%# Resolves env(keyboard-inset-height) to a px length. env() can't be read
     from JS directly, but it can be measured off a property that accepts it. %>
 <div id="kb-probe" aria-hidden="true"></div>
+<div id="env-top-probe" aria-hidden="true"></div>
+<div id="env-bottom-probe" aria-hidden="true"></div>
 
 <style>
   #chat-shell {
@@ -149,6 +153,14 @@
     height: env(keyboard-inset-height, 0px);
   }
 
+  #env-top-probe, #env-bottom-probe {
+    position: absolute;
+    width: 0;
+    visibility: hidden;
+  }
+  #env-top-probe { height: env(safe-area-inset-top, 0px); }
+  #env-bottom-probe { height: env(safe-area-inset-bottom, 0px); }
+
   @media (prefers-color-scheme: dark) {
     #chat-shell { background: #111827; color: #e5e7eb; }
     #kb-readout dt, .hint { color: #94a3b8; }
@@ -168,6 +180,8 @@
     function read() {
       var rect = document.getElementById("composer").getBoundingClientRect();
       var probe = getComputedStyle(document.getElementById("kb-probe")).height;
+      var envTop = getComputedStyle(document.getElementById("env-top-probe")).height;
+      var envBottom = getComputedStyle(document.getElementById("env-bottom-probe")).height;
       return {
         icb: document.documentElement.clientHeight,
         inner: window.innerHeight,
@@ -178,6 +192,8 @@
         kbInset: parseFloat(probe) || 0,
         safeBottom: getComputedStyle(document.documentElement)
           .getPropertyValue("--ruby-native-safe-area-inset-bottom").trim(),
+        envTop: parseFloat(envTop) || 0,
+        envBottom: parseFloat(envBottom) || 0,
         composerBottom: round(rect.bottom)
       };
     }
@@ -197,6 +213,8 @@
       set("d-vv-events", d.resizes + " / " + d.scrolls, d.resizes === 0 && d.scrolls === 0);
       set("d-kb-inset", d.kbInset + "px", d.kbInset === 0);
       set("d-safe-bottom", d.safeBottom || "not set", !d.safeBottom);
+      set("d-env-top", d.envTop + "px", d.envTop === 0);
+      set("d-env-bottom", d.envBottom + "px", d.envBottom === 0);
       set("d-composer", d.composerBottom + " / " + d.inner);
 
       // While the field is unfocused the keyboard is down, so whatever the
@@ -242,6 +260,11 @@
 
     // Read by the Android instrumented suites. Comma-joined rather than JSON
     // so it survives evaluateJavascript's string quoting unescaped.
+    window.envProbe = function () {
+      var d = read();
+      return d.envTop + "," + d.envBottom;
+    };
+
     window.keyboardProbe = function () {
       var d = read();
       return [d.icb, d.inner, d.vvHeight, d.vvOffset, d.resizes, d.scrolls,
