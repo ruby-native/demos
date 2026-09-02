@@ -1,6 +1,12 @@
 module Authentication
   extend ActiveSupport::Concern
 
+  # Cookies are scoped to the host, not the port, so every docs instance on
+  # localhost shares one jar. Without a per-instance name, signing in on one
+  # sends that session id to another instance's database, where it does not
+  # exist, and the app silently reads as signed out. bin/ci sets this per port.
+  SESSION_COOKIE = (ENV["RUBY_NATIVE_SESSION_COOKIE"] || "session_id").to_sym
+
   included do
     before_action :require_authentication
     helper_method :authenticated?
@@ -26,7 +32,7 @@ module Authentication
     end
 
     def find_session_by_cookie
-      Session.find_by(id: cookies.signed[:session_id]) if cookies.signed[:session_id]
+      Session.find_by(id: cookies.signed[SESSION_COOKIE]) if cookies.signed[SESSION_COOKIE]
     end
 
     def request_authentication
@@ -41,12 +47,12 @@ module Authentication
     def start_new_session_for(user)
       user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
         Current.session = session
-        cookies.signed.permanent[:session_id] = { value: session.id, httponly: true, same_site: :lax }
+        cookies.signed.permanent[SESSION_COOKIE] = { value: session.id, httponly: true, same_site: :lax }
       end
     end
 
     def terminate_session
       Current.session.destroy
-      cookies.delete(:session_id)
+      cookies.delete(SESSION_COOKIE)
     end
 end
