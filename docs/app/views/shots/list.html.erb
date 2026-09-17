@@ -4,6 +4,20 @@
     web view's back list still holds the app's entry page and Android draws a
     back arrow the shipped captures don't have. %>
 <%= native_presentation_tag :root %>
-<ul class="todos">
-  <%= render partial: "shots/row", collection: @todos, as: :todo %>
-</ul>
+
+<% if shot?(:segments) %>
+  <%# One list per segment so switching swaps real content, the way a filtered
+      view does. Only ever paired with `segments`, so the duplicated dom_ids a
+      shared row would produce never meet a content menu. %>
+  <% shot_list(:segments).each_with_index do |_title, index| %>
+    <ul class="todos"
+        data-shot-segment-list="<%= index %>"
+        <%= "style=display:none".html_safe unless index == shot_value(:segment).to_i %>>
+      <%= render partial: "shots/row", collection: shot_segment_rows(@todos, index), as: :todo %>
+    </ul>
+  <% end %>
+<% else %>
+  <ul class="todos">
+    <%= render partial: "shots/row", collection: @todos, as: :todo %>
+  </ul>
+<% end %>

@@ -35,5 +35,13 @@ module ShotsHelper
     { ios: icon, android: ANDROID_ICONS.fetch(icon, icon) }
   end
 
+  # Segment 0 lists everything; later ones narrow to a single row, so switching
+  # is visibly a filter rather than a relabel.
+  def shot_segment_rows(todos, index)
+    return todos if index.zero?
+
+    [ todos[(index - 1) % todos.size] ]
+  end
+
   def shot_navbar? = %i[navbar segments button share submit menu title_menu].any? { |name| shot?(name) }
 end

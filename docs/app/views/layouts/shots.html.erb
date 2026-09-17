@@ -25,12 +25,18 @@
     <%= native_fab_tag(icons: shot_icons("plus"), href: "#") if shot?(:fab) %>
     <%= native_form_tag if shot?(:form) %>
     <%= native_keyboard_tag(toolbar: false) if shot_value(:keyboard) == "hidden" %>
-    <%= native_toast_tag(shot_value(:toast)) if shot?(:toast) %>
+    <%= native_toast_tag(shot_value(:toast)) if shot?(:toast) && !shot?(:toast_tap) %>
 
     <% if shot_navbar? %>
       <%= native_navbar_tag(shot_value(:navbar)) do |navbar| %>
         <% shot_list(:segments).each_with_index do |title, index| %>
-          <% navbar.segment title, href: "#", selected: index.zero? %>
+          <%# click:, not href:. A segment href is followed with a real visit,
+              which reloads and flickers; clicking a web element keeps it on the
+              page. href: "#" left the control inert, since the selection is
+              server-driven and nothing re-reported. %>
+          <% navbar.segment title,
+                            click: "[data-shot-segment='#{index}']",
+                            selected: index == shot_value(:segment).to_i %>
         <% end %>
         <% navbar.button icons: shot_icons(shot_value(:button)), href: "#" if shot?(:button) %>
         <% navbar.share_button if shot?(:share) %>
@@ -55,6 +61,60 @@
     <main class="page native-inset">
       <%= yield %>
     </main>
+
+    <% if shot?(:segments) %>
+      <% shot_list(:segments).each_with_index do |_title, index| %>
+        <button type="button" data-shot-segment="<%= index %>" style="display:none"></button>
+      <% end %>
+      <%# The bridge's MutationObserver watches childList, not attributes, so the
+          segment signals are replaced rather than edited in place. %>
+      <script>
+        document.querySelectorAll("[data-shot-segment]").forEach(function(button) {
+          button.addEventListener("click", function() {
+            var index = Number(button.getAttribute("data-shot-segment"));
+            var segments = Array.prototype.slice.call(
+              document.querySelectorAll("[data-native-segment]")
+            );
+            if (!segments.length) return;
+            var parent = segments[0].parentNode;
+            segments.forEach(function(el, i) {
+              var copy = el.cloneNode(true);
+              if (i === index) copy.setAttribute("data-native-selected", "");
+              else copy.removeAttribute("data-native-selected");
+              parent.replaceChild(copy, el);
+            });
+            document.querySelectorAll("[data-shot-segment-list]").forEach(function(list) {
+              var match = Number(list.getAttribute("data-shot-segment-list")) === index;
+              list.style.display = match ? "" : "none";
+            });
+          });
+        });
+      </script>
+    <% end %>
+
+    <% if shot?(:toast_tap) %>
+      <%# native_toast_tag fires on load, which is over before a screen
+          recording can start. Marking a todo done is the honest trigger for
+          this toast, and it puts the toast on camera. %>
+      <script>
+        window.addEventListener("load", function() {
+          var icon = document.querySelector(".status-icon");
+          if (!icon) return;
+          icon.addEventListener("click", function() {
+            // Tapping a done todo undoes it silently, so the shot returns to
+            // its opening state and the clip can loop. Only completing toasts.
+            if (icon.classList.contains("done")) {
+              icon.classList.remove("done");
+              return;
+            }
+            icon.classList.add("done");
+            RubyNative.toast({ message: <%= shot_value(:toast).to_json.html_safe %>,
+                           icons: { ios: "checkmark.circle.fill", android: "check_circle" },
+                           duration: <%= (shot_value(:toast_duration) || 2).to_f %> });
+          });
+        });
+      </script>
+    <% end %>
 
     <% if shot_value(:open) == "content_menu" %>
       <%# RubyNative.js opens an in-content menu from an ordinary click listener
