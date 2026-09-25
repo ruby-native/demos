@@ -28,7 +28,9 @@
     <%= native_badge_tag(tab: authenticated? ? Current.user.books.want_to_read.count : 0) %>
     <%= native_overscroll_tag(top: "var(--color-surface)") %>
 
-    <main class="native-inset pb-10">
+    <%= render "shared/web_header" if authenticated? && !native_app? %>
+
+    <main class="native-inset pb-10 lg:mx-auto lg:max-w-5xl lg:px-1 lg:pt-4">
       <% if native_app? %>
         <%= native_toast_tag flash[:notice] %>
         <%= render "shared/flash", keys: :alert %>

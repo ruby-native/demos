@@ -28,7 +28,7 @@
 <% if @filter.nil? && @currently_reading.any? %>
   <section class="pt-6">
     <%= render "shared/section_label", text: "Currently reading" %>
-    <ul role="list" class="px-5 space-y-3">
+    <ul role="list" class="px-5 space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
       <% @currently_reading.each do |book| %>
         <li>
           <%= link_to book, class: "flex gap-4 p-3.5 rounded-2xl bg-white ring-1 ring-stone-950/5 active:bg-stone-50 transition-colors" do %>
@@ -56,7 +56,7 @@
     <%= render "shared/section_label", text: "Your shelf" %>
   <% end %>
   <% if @books.any? %>
-    <ul role="list" class="px-5 grid grid-cols-3 gap-x-4 gap-y-7">
+    <ul role="list" class="px-5 grid grid-cols-3 gap-x-4 gap-y-7 lg:grid-cols-6 lg:gap-x-6">
       <% @books.each do |book| %>
         <li>
           <%= link_to book, class: "block active:opacity-80 transition-opacity" do %>
