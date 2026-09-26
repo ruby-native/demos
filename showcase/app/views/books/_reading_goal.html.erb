@@ -1,0 +1,15 @@
+<%# Only shown with ?reading_goal=1; see BooksController#index. Mirrors the
+    currently reading card so it looks like it always belonged here. %>
+<% pct = (read.to_f / goal * 100).round %>
+<section class="pt-6" id="reading-goal">
+  <%= render "shared/section_label", text: "Reading goal" %>
+  <div class="px-5">
+    <div class="p-3.5 rounded-2xl bg-white ring-1 ring-stone-950/5">
+      <p class="font-display text-lg font-semibold leading-snug text-stone-900"><%= read %> of <%= goal %> books this year</p>
+      <div class="mt-3 h-1.5 rounded-full bg-stone-200 overflow-hidden">
+        <div class="h-full rounded-full bg-accent-600 w-(--progress)" style="--progress: <%= pct %>%"></div>
+      </div>
+      <p class="text-[0.8125rem] text-stone-500 mt-2 tabular-nums">Halfway there, <%= goal - read %> to go</p>
+    </div>
+  </div>
+</section>

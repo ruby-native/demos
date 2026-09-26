@@ -25,6 +25,8 @@
 
 <%= native_fab_tag icons: { ios: "plus", android: "add" }, href: new_book_path %>
 
+<%= render "books/reading_goal", read: 12, goal: 24 if @reading_goal && @filter.nil? %>
+
 <% if @filter.nil? && @currently_reading.any? %>
   <section class="pt-6">
     <%= render "shared/section_label", text: "Currently reading" %>

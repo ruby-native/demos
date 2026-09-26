@@ -8,6 +8,9 @@ class BooksController < ApplicationController
     scope = Current.user.books.recent
     @books = @filter ? scope.where(status: @filter) : scope
     @currently_reading = scope.currently_reading
+    # Flagged preview of a feature that doesn't exist yet: the rubynative.com
+    # hero captures the library with and without it to show a release landing.
+    @reading_goal = params[:reading_goal].present?
   end
 
   def show
