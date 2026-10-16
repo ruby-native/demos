@@ -25,6 +25,7 @@
     the search box and the Turbo Frame search fires in one tap. %>
 <%= native_scan_button_tag "Scan", target: "#q", submit: true,
       formats: [ :ean13, :ean8, :upca ], id: "scan-isbn", class: "hidden" %>
+<p data-controller="scan-error" hidden class="mt-3 text-sm text-stone-600"></p>
 
 <%= turbo_frame_tag "search_results" do %>
   <div class="turbo-spinner py-16 items-center justify-center" aria-hidden="true">

@@ -46,6 +46,7 @@
             formats: [ :ean13, :ean8, :upca ],
             class: "shrink-0 rounded-xl bg-stone-900 px-4 text-[0.9375rem] font-medium text-white active:scale-[0.99] transition cursor-pointer" %>
     </div>
+    <p data-controller="scan-error" hidden class="mt-2 text-sm text-stone-600"></p>
   </div>
   <div>
     <%= f.label :cover, "Cover image", class: label %>
