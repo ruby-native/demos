@@ -1,6 +1,6 @@
-<% content_for :title, "Profile" %>
+<% content_for :title, t("profile.title") %>
 
-<%= native_navbar_tag("Profile") do |navbar| %>
+<%= native_navbar_tag(t("profile.title")) do |navbar| %>
   <% navbar.button icon: "ellipsis.circle", icons: { android: "more_vert" } do |menu| %>
     <% menu.item "Edit profile", href: edit_profile_path, icon: "pencil", icons: { android: "edit" } %>
     <% menu.item "Sign out", click: "#sign-out-button", icon: "rectangle.portrait.and.arrow.right", icons: { android: "logout" }, destructive: true %>
@@ -17,11 +17,11 @@
 <div class="stats">
   <div class="stat-card">
     <div class="stat-value"><%= Current.user.todos.pending.count %></div>
-    <div class="stat-label">Open</div>
+    <div class="stat-label"><%= t("profile.open") %></div>
   </div>
   <div class="stat-card">
     <div class="stat-value"><%= Current.user.todos.completed.count %></div>
-    <div class="stat-label">Completed</div>
+    <div class="stat-label"><%= t("profile.completed") %></div>
   </div>
 </div>
 

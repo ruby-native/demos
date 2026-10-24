@@ -36,5 +36,10 @@
     <%= form.file_field :avatar, accept: "image/*" %>
   </div>
 
+  <div class="field">
+    <%= form.label :locale, t("profile.language") %>
+    <%= form.select :locale, I18n.available_locales.map { |locale| [ t("language_name", locale: locale), locale ] }, selected: I18n.locale %>
+  </div>
+
   <%= form.submit "Save", class: "native-hidden" %>
 <% end %>

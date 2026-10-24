@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
     <title><%= content_for(:title) || "Docs demo" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -29,6 +29,8 @@
     <%# Unconditional on purpose: the signed-out page emitting "" is how the
         app learns about sign-out. Never gate this on auth. %>
     <%= native_identity_tag Current.user&.id %>
+    <%# TODO: swap for native_locale_tag once gem#132 ships the helper. %>
+    <%= tag.div(data: { native_locale: I18n.locale }, hidden: true) %>
     <%= native_toast_tag flash[:notice] if native_app? %>
 
     <main class="page native-inset">

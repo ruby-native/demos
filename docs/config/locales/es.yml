@@ -1,0 +1,25 @@
+es:
+  language_name: "Español"
+  profile:
+    title: "Perfil"
+    open: "Pendientes"
+    completed: "Completadas"
+    language: "Idioma"
+  ruby_native:
+    tabs:
+      today:
+        title: "Hoy"
+      inbox:
+        title: "Bandeja"
+      done:
+        title: "Hechas"
+      profile:
+        title: "Perfil"
+    errors:
+      retry: "Reintentar"
+      offline:
+        title: "Sin conexión"
+        message: "Revisa tu conexión e inténtalo de nuevo."
+      generic:
+        title: "Algo salió mal"
+        message: "No pudimos cargar esta página."

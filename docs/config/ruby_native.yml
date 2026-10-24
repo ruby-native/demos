@@ -23,22 +23,26 @@ appearance:
 
 tabs:
   - title: Today
+    key: today
     path: /today
     icons:
       ios: sun.max
       android: wb_sunny
   - title: Inbox
+    key: inbox
     path: /inbox
     icons:
       ios: tray
       android: inbox
     badge: true
   - title: Done
+    key: done
     path: /done
     icons:
       ios: checkmark.circle
       android: check_circle
     eager: true
   - title: Profile
+    key: profile
     path: /profile
     icon: person

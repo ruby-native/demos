@@ -1,6 +1,6 @@
-<% content_for :title, "Done" %>
+<% content_for :title, t("ruby_native.tabs.done.title") %>
 
-<%= native_navbar_tag("Done") %>
+<%= native_navbar_tag(t("ruby_native.tabs.done.title")) %>
 <%= native_badge_tag(tab: Current.user.todos.pending.count) %>
 
 <h1 class="<%= "native-hidden" if native_app? %>">Done</h1>

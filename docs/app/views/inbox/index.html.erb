@@ -1,6 +1,6 @@
-<% content_for :title, "Inbox" %>
+<% content_for :title, t("ruby_native.tabs.inbox.title") %>
 
-<%= native_navbar_tag("Inbox") %>
+<%= native_navbar_tag(t("ruby_native.tabs.inbox.title")) %>
 <%= native_fab_tag(icons: { ios: "plus", android: "add" }, href: new_todo_path) %>
 <%= web_fab(href: new_todo_path, label: "New todo") %>
 <%= native_badge_tag(tab: @todos.size) %>
