@@ -2,6 +2,8 @@
 # tests reach it through the env-gated link on the profile page. Keep new
 # test-only surfaces under this namespace so recordings never see them.
 class TestingController < ApplicationController
+  allow_unauthenticated_access only: :reset_locale
+  skip_forgery_protection only: :reset_locale
   def index
   end
 
@@ -22,6 +24,16 @@ class TestingController < ApplicationController
     other = other_account
     terminate_session
     start_new_session_for other
+    head :ok
+  end
+
+  def locale
+    Current.user.update!(locale: params[:locale])
+    redirect_to testing_path
+  end
+
+  def reset_locale
+    User.update_all(locale: nil)
     head :ok
   end
 

@@ -16,6 +16,10 @@ Rails.application.routes.draw do
   # account-takeover endpoint anywhere else.
   if ENV["RUBY_NATIVE_TEST_SUPPORT"]
     post "testing/switch_account", to: "testing#switch_account", as: :testing_switch_account
+    # A button the UI suites can tap, where the profile's <select> needs a native picker.
+    post "testing/locale", to: "testing#locale", as: :testing_locale
+    # Unauthenticated so a suite's tearDown can put every account back in English.
+    post "testing/reset_locale", to: "testing#reset_locale", as: :testing_reset_locale
   end
 
   # Capture-only surface for the docs screenshots. Never drawn alongside the

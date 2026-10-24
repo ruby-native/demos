@@ -29,8 +29,7 @@
     <%# Unconditional on purpose: the signed-out page emitting "" is how the
         app learns about sign-out. Never gate this on auth. %>
     <%= native_identity_tag Current.user&.id %>
-    <%# TODO: swap for native_locale_tag once gem#132 ships the helper. %>
-    <%= tag.div(data: { native_locale: I18n.locale }, hidden: true) %>
+    <%= native_locale_tag %>
     <%= native_toast_tag flash[:notice] if native_app? %>
 
     <main class="page native-inset">
