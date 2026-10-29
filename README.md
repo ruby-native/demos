@@ -71,3 +71,22 @@ bin/dev
 ```
 
 The Daily Grind and Habits demos also need `npm install` before first run.
+
+## Developing against a local gem
+
+The GitHub-sourced demos (Beervana, Daily Grind, Habits, Shelf) keep `gem "ruby_native", github: "Ruby-Native/gem", branch: "main"` in their Gemfiles for good. To run one against a local gem checkout, set a Bundler local override once in that demo:
+
+```bash
+bundle config set --local local.ruby_native ../../gem
+```
+
+Bundler then loads the gem's working tree, uncommitted edits included. Never switch a demo Gemfile to `path:` for testing; it's easy to commit and it breaks the deployed demos. The docs demo is the exception: it commits `path: "../../gem"` because it's the CI target.
+
+- The override requires the gem checkout to be on `main`.
+- After a gem commit, run `bundle install` in the demo to move the lock's revision to the local HEAD.
+- Never amend or rebase a gem commit a demo has booted against: the lock points at the old SHA and the demo won't boot. To recover, set the lock's `revision:` to `git -C ../../gem rev-parse main` and run `bundle install`.
+- Before deploying a demo, push gem `main` so the lock's revision exists on GitHub.
+
+## Rails 8 sign-in rate limit
+
+The Rails 8 authentication generator adds `rate_limit to: 10, within: 3.minutes, only: :create` to `SessionsController`. A test harness that signs in over and over trips it: the POST redirects back to the sign-in form, the server log says "Filter chain halted", and nothing shows in the app, so it looks like a sign-in bug. Shelf guards the limit with `if Rails.env.production?`; do the same in any demo before looping a sign-in test against it, and check the server log before blaming the app.
