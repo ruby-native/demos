@@ -1,0 +1,18 @@
+<% content_for :title, @feature.title %>
+
+<% toolbar = params[:toolbar] == "on" %>
+<%= native_keyboard_tag(toolbar: toolbar) %>
+<%= native_navbar_tag "Keyboard toolbar" %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">Tap a field. The toolbar is <%= toolbar ? "showing" : "hidden" %> on this page. iOS only; Android has no such bar.</p>
+  <% field = "block w-full rounded-xl bg-white px-3.5 py-3 text-base ring-1 ring-stone-950/10 placeholder:text-stone-400 focus:outline-2 focus:outline-accent-600 -outline-offset-1" %>
+  <input type="text" placeholder="Title" class="<%= field %>">
+  <input type="text" placeholder="Author" class="<%= field %>">
+  <%= link_to toolbar ? "Hide the toolbar" : "Show the toolbar", feature_path(@feature, toolbar: (toolbar ? nil : "on")),
+        class: feature_button_class, data: { turbo_action: "replace" } %>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

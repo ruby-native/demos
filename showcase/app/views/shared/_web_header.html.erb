@@ -10,7 +10,7 @@
       <span class="font-display text-xl font-semibold text-stone-900">Shelf</span>
     <% end %>
     <nav class="flex items-center gap-6 text-[0.9375rem] font-medium">
-      <% [ [ "Library", root_path ], [ "Discover", "/discover" ], [ "Stats", "/stats" ], [ "Profile", "/profile" ] ].each do |label, path| %>
+      <% [ [ "Library", root_path ], [ "Discover", "/discover" ], [ "Stats", "/stats" ], [ "Features", "/features" ], [ "Profile", "/profile" ] ].each do |label, path| %>
         <%= link_to label, path, class: current_page?(path) || (label == "Library" && current_page?("/books")) ? "text-stone-900" : "text-stone-500 hover:text-stone-900" %>
       <% end %>
     </nav>

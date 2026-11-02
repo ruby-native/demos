@@ -1,0 +1,13 @@
+<% content_for :title, @feature.title %>
+
+<%= native_navbar_tag "Floating action button" %>
+<%= native_fab_tag icons: { ios: "plus", android: "add" }, href: new_book_path, color: :tint %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">See the button in the corner? Tap it to add a book. <code>color: :tint</code> keeps it in sync with the app's accent color.</p>
+  <%= link_to "Add a book", new_book_path, class: "native-hidden #{feature_button_class(:primary)}" %>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

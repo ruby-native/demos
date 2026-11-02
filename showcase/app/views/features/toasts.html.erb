@@ -1,0 +1,16 @@
+<% content_for :title, @feature.title %>
+
+<%= native_navbar_tag "Toasts" %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">Render one with <code>native_toast_tag</code>, usually from the flash, or call the JavaScript API.</p>
+  <button type="button" onclick="window.RubyNative?.toast('Added to your shelf')" class="<%= feature_button_class(:primary) %>">Default</button>
+  <button type="button" onclick="window.RubyNative?.toast({ message: 'Reading goal unlocked', icon: <%= native_platform == "android" ? "'emoji_events'" : "'trophy.fill'" %> })" class="<%= feature_button_class %>">Custom icon</button>
+  <button type="button" onclick="window.RubyNative?.toast({ message: 'Synced with your other devices', icon: false })" class="<%= feature_button_class %>">No icon</button>
+  <button type="button" onclick="window.RubyNative?.toast({ message: 'Back online', appearance: 'system' })" class="<%= feature_button_class %>">System appearance</button>
+  <button type="button" onclick="window.RubyNative?.toast({ message: 'This one sticks around for ten seconds', duration: 10 })" class="<%= feature_button_class %>">Ten seconds</button>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

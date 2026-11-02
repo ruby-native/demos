@@ -1,0 +1,34 @@
+<% content_for :title, @feature.title %>
+
+<% sorts = { "recent" => "Recently added", "title" => "Title", "author" => "Author" } %>
+<% sort = sorts.key?(params[:sort]) ? params[:sort] : "recent" %>
+<% books = Current.user.books.order(sort == "recent" ? { created_at: :desc } : sort.to_sym).limit(5) %>
+
+<%= native_navbar_tag do |navbar| %>
+  <% navbar.button position: :title do |menu| %>
+    <% sorts.each do |key, label| %>
+      <% menu.item label, href: feature_path(@feature, sort: key), selected: key == sort, action: :replace %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">Tap the title to sort your books. The selected item labels the title.</p>
+  <nav class="native-hidden flex gap-2">
+    <% sorts.each do |key, label| %>
+      <%= link_to label, feature_path(@feature, sort: key), class: "rounded-full px-3 py-1 text-[0.8125rem] font-semibold #{key == sort ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"}" %>
+    <% end %>
+  </nav>
+  <ol class="divide-y divide-stone-950/5">
+    <% books.each do |book| %>
+      <li class="py-2.5">
+        <p class="text-[0.9375rem] font-medium text-stone-900 truncate"><%= book.title %></p>
+        <p class="text-[0.8125rem] text-stone-500 truncate"><%= book.author %></p>
+      </li>
+    <% end %>
+  </ol>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

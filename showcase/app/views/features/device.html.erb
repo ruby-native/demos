@@ -1,0 +1,29 @@
+<% content_for :title, @feature.title %>
+
+<%= native_navbar_tag "Device info" %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%
+  rows = {
+    "native_app?" => native_app?,
+    "native_platform" => native_platform,
+    "native_os_version" => native_os_version,
+    "native_app_version" => native_app_version,
+    "native_app_build" => native_app_build,
+    "native_version" => native_version
+  }
+%>
+<section class="mt-8">
+  <%= render "shared/section_label", text: "This device" %>
+  <dl class="mx-5 rounded-2xl bg-white ring-1 ring-stone-950/5 divide-y divide-stone-950/5">
+    <% rows.each do |helper, value| %>
+      <div class="flex items-baseline justify-between gap-4 px-4 py-3">
+        <dt class="font-mono text-[0.8125rem] text-stone-500"><%= helper %></dt>
+        <dd class="text-[0.9375rem] font-medium text-stone-900 tabular-nums truncate"><%= value.nil? ? "nil" : value.to_s %></dd>
+      </div>
+    <% end %>
+  </dl>
+</section>
+
+<%= render "features/code", feature: @feature %>

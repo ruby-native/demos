@@ -1,0 +1,19 @@
+<% content_for :title, @feature.title %>
+
+<%= native_form_tag %>
+<%= native_navbar_tag "New note" do |navbar| %>
+  <% navbar.submit_button title: "Save" %>
+<% end %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">Write something and tap Save in the navbar. On the next page, back skips this form and goes straight to the features list.</p>
+  <%= form_with url: submit_form_features_path, class: "space-y-3" do |f| %>
+    <%= f.text_area :note, rows: 4, placeholder: "Notes on what you're reading",
+          class: "block w-full rounded-xl bg-white px-3.5 py-3 text-base ring-1 ring-stone-950/10 placeholder:text-stone-400 focus:outline-2 focus:outline-accent-600 -outline-offset-1" %>
+    <%= f.submit "Save", class: "native-hidden #{feature_button_class(:primary)}" %>
+  <% end %>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

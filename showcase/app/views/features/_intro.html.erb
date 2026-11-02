@@ -1,0 +1,8 @@
+<div class="px-5 pt-6">
+  <p class="text-[1.0625rem] text-stone-600 text-pretty"><%= feature.summary %></p>
+  <% unless native_app? %>
+    <p class="mt-4 rounded-xl bg-accent-50 ring-1 ring-accent-200 px-4 py-3 text-[0.875rem] font-medium text-accent-900">
+      This is a native feature. Open Shelf in the Ruby Native app to try it.
+    </p>
+  <% end %>
+</div>

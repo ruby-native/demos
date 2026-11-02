@@ -1,0 +1,14 @@
+<% content_for :title, @feature.title %>
+
+<%= native_navbar_tag "Badges" %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">The Library tab shows how many books you want to read. Change it, or the app icon badge, from here. The next page you visit puts the Library count back.</p>
+  <button type="button" onclick="window.RubyNative?.setBadge({ tab: 9 })" class="<%= feature_button_class(:primary) %>">Set the Library badge to 9</button>
+  <button type="button" onclick="window.RubyNative?.setBadge({ home: 3 })" class="<%= feature_button_class %>">Set the app icon badge to 3</button>
+  <button type="button" onclick="window.RubyNative?.setBadge(0)" class="<%= feature_button_class %>">Clear both</button>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

@@ -1,0 +1,18 @@
+<% content_for :title, @feature.title %>
+
+<% book = Current.user.books.first %>
+
+<%= native_navbar_tag "Share" do |navbar| %>
+  <% navbar.share_button url: (book ? book_url(book) : features_url) %>
+<% end %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">
+    Tap the share button in the navbar to open the system share sheet<%= " for #{book.title}" if book %>.
+    It works even where a web view doesn't support <code>navigator.share</code>.
+  </p>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

@@ -1,0 +1,28 @@
+<% content_for :title, "Features" %>
+
+<%= native_navbar_tag "Features" %>
+
+<div class="px-5 pt-6">
+  <p class="text-[1.0625rem] text-stone-600 text-pretty">Everything Shelf gets from Ruby Native, one screen at a time. Each one shows the helper behind it.</p>
+</div>
+
+<% Feature.grouped.each do |group, features| %>
+  <section class="mt-8">
+    <%= render "shared/section_label", text: group %>
+    <ul role="list" class="mx-5 rounded-2xl bg-white ring-1 ring-stone-950/5 divide-y divide-stone-950/5 overflow-hidden">
+      <% features.each do |feature| %>
+        <li>
+          <%= link_to feature_path(feature), class: "flex items-center gap-3 px-4 py-3.5 active:bg-stone-50 transition-colors" do %>
+            <div class="flex-1 min-w-0">
+              <p class="text-[0.9375rem] font-semibold text-stone-900"><%= feature.title %></p>
+              <p class="text-[0.8125rem] text-stone-500 mt-0.5 line-clamp-2"><%= feature.summary %></p>
+            </div>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="size-5 shrink-0 text-stone-300">
+              <path d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02Z"/>
+            </svg>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

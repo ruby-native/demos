@@ -1,0 +1,13 @@
+<% content_for :title, @feature.title %>
+
+<%= native_presentation_tag :root %>
+<%= native_navbar_tag "Root page" %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">There's no back button up there. This page replaced everything behind it, the way a sign-in or onboarding screen should land.</p>
+  <%= link_to "Back to all features", features_path, class: feature_button_class(:primary) %>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

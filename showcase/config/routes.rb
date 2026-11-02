@@ -19,6 +19,13 @@ Rails.application.routes.draw do
   get "stats",    to: "pages#stats"
   get "profile",  to: "pages#profile"
 
+  resources :features, only: %i[index show] do
+    collection do
+      post "forms", action: :submit_form, as: :submit_form
+      get "forms/saved", action: :submitted_form, as: :submitted_form
+    end
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "books#index"

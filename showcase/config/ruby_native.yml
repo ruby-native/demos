@@ -43,6 +43,12 @@ tabs:
     icons:
       ios: chart.bar
       android: bar_chart
+  - title: Features
+    key: features
+    path: /features
+    icons:
+      ios: square.grid.2x2
+      android: apps
   - title: Profile
     key: profile
     path: /profile

@@ -1,0 +1,21 @@
+<% content_for :title, @feature.title %>
+
+<% enabled = params[:pull_to_refresh] != "off" %>
+<%= native_navbar_tag "Pull to refresh", pull_to_refresh: enabled %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">
+    Pull down on this page to reload it.
+    <%= enabled ? "It's on right now." : "It's off right now, so pulling only bounces." %>
+  </p>
+  <p class="font-display text-2xl font-semibold tabular-nums text-stone-900">Loaded at <%= Time.current.strftime("%-l:%M:%S %P") %></p>
+  <% if enabled %>
+    <%= link_to "Turn it off", feature_path(@feature, pull_to_refresh: "off"), class: feature_button_class, data: { turbo_action: "replace" } %>
+  <% else %>
+    <%= link_to "Turn it back on", feature_path(@feature), class: feature_button_class, data: { turbo_action: "replace" } %>
+  <% end %>
+<% end %>
+
+<%= render "features/code", feature: @feature %>

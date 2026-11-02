@@ -1,0 +1,14 @@
+<% content_for :title, @feature.title %>
+
+<%= native_navbar_tag "Haptics" %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600">Tap each one and feel the difference.</p>
+  <% { success: "Success", warning: "Warning", error: "Error", impact: "Impact", selection: "Selection" }.each do |feedback, label| %>
+    <%= tag.button label, type: "button", data: native_haptic_data(feedback), class: feature_button_class %>
+  <% end %>
+<% end %>
+
+<%= render "features/code", feature: @feature %>
