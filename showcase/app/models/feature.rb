@@ -15,6 +15,26 @@ class Feature < Data.define(:slug, :title, :summary, :group, :code)
     slug
   end
 
+  Doc = Data.define(:title, :summary, :url)
+
+  DOCS = [
+    Doc.new(
+      title: "OAuth",
+      summary: "Sign in with Google, GitHub, and other providers through the system browser.",
+      url: "https://rubynative.com/docs/oauth"
+    ),
+    Doc.new(
+      title: "In-app purchases",
+      summary: "Subscriptions and one-time purchases through the App Store and Google Play.",
+      url: "https://rubynative.com/docs/in-app-purchases"
+    ),
+    Doc.new(
+      title: "Push notifications",
+      summary: "Register devices and send notifications from your Rails app.",
+      url: "https://rubynative.com/docs/push-notifications"
+    )
+  ].freeze
+
   ALL = [
     new(
       slug: "navbar", group: "Navigation",
@@ -120,14 +140,6 @@ class Feature < Data.define(:slug, :title, :summary, :group, :code)
         <%= native_badge_tag(tab: @unread_count, home: @unread_count) %>
 
         <script>RubyNative.setBadge({ tab: 3, home: 3 })</script>
-      ERB
-    ),
-    new(
-      slug: "push", group: "Feedback",
-      title: "Push notifications",
-      summary: "Ask for permission on the page where it makes sense.",
-      code: <<~ERB
-        <%= native_push_tag %>
       ERB
     ),
     new(
