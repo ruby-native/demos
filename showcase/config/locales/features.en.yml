@@ -35,12 +35,14 @@ en:
       heading: Try it
     code:
       heading: Code
+      docs_link: Read the docs
     back_to_features: Back to all features
 
     navbar:
       group: navigation
       title: Navbar buttons and menus
       summary: Native buttons in the bar, with dropdown menus.
+      docs: https://rubynative.com/docs/navbar#buttons
       navbar: Navbar
       body: Tap Info, or open the menu next to it to share this page or show a toast. Buttons on the left only appear on a tab's first screen, where there's no back button.
       info: Info
@@ -61,6 +63,7 @@ en:
       group: navigation
       title: Title menu
       summary: Turn the navbar title into a dropdown, like a sort picker.
+      docs: https://rubynative.com/docs/navbar#title-menu
       body: Tap the title to sort your books. The selected item labels the title.
       sorts:
         recent: Recently added
@@ -78,6 +81,7 @@ en:
       group: navigation
       title: Segmented control
       summary: A native segmented control centered in the navbar.
+      docs: https://rubynative.com/docs/navbar#segments
       body: Switch shelves from the navbar. Each switch replaces the page, so back doesn't walk through every tap.
       empty: Nothing on this shelf yet.
       shelves:
@@ -94,6 +98,7 @@ en:
       group: navigation
       title: Root pages
       summary: Land a page with nothing behind it and no back button.
+      docs: https://rubynative.com/docs/root-pages
       navbar: Root page
       body: There's no back button up there. This page replaced everything behind it, the way a sign-in or onboarding screen should land.
       code: |
@@ -103,6 +108,7 @@ en:
       group: navigation
       title: Pull to refresh
       summary: On for every page by default. Turn it off where it gets in the way.
+      docs: https://rubynative.com/docs/navbar#pull-to-refresh
       navbar: Pull to refresh
       body: Pull down on this page to reload it.
       body_on: It's on right now.
@@ -127,6 +133,7 @@ en:
       group: feedback
       title: Toasts
       summary: Transient native messages that float above everything.
+      docs: https://rubynative.com/docs/toasts#toasting-from-javascript
       navbar: Toasts
       body_html: Render one with <code>native_toast_tag</code>, usually from the flash, or call the JavaScript API.
       default: Default
@@ -150,6 +157,7 @@ en:
       group: feedback
       title: Haptics
       summary: Taps you can feel on buttons, links, and form submissions.
+      docs: https://rubynative.com/docs/haptics#feedback-types
       navbar: Haptics
       body: Tap each one and feel the difference.
       types:
@@ -168,6 +176,7 @@ en:
       group: feedback
       title: App Store reviews
       summary: Ask for a rating at a happy moment. The system decides when to show it.
+      docs: https://rubynative.com/docs/review
       navbar: Reviews
       body: Shelf asks when you finish a book. Apple and Google limit how often the prompt appears, so tapping this may do nothing at all. That's expected.
       button: Ask for a review
@@ -180,6 +189,7 @@ en:
       group: feedback
       title: Badges
       summary: Counts on a tab and on the app icon.
+      docs: https://rubynative.com/docs/badges#javascript-api
       navbar: Badges
       body: The Library tab shows how many books you want to read. Change it, or the app icon badge, from here. The next page you visit puts the Library count back.
       tab: Set the Library badge to 9
@@ -194,6 +204,7 @@ en:
       group: controls
       title: Anchored menus
       summary: A native menu that pops out of any element on the page.
+      docs: https://rubynative.com/docs/menus
       navbar: Anchored menus
       body: Tap the pill. Shelf uses this for the status on every book page.
       pill: Change status
@@ -214,6 +225,7 @@ en:
       group: controls
       title: Floating action button
       summary: One primary action that floats above the content.
+      docs: https://rubynative.com/docs/fab#color
       navbar: Floating action button
       body_html: "See the button in the corner? Tap it to add a book. <code>color: :tint</code> keeps it in sync with the app's accent color."
       link: Add a book
@@ -225,6 +237,7 @@ en:
       group: controls
       title: Share sheet
       summary: The system share sheet, from the navbar or a menu.
+      docs: https://rubynative.com/docs/navbar#share-buttons
       navbar: Share
       body: Tap the share button in the navbar to open the system share sheet.
       body_with_book: Tap the share button in the navbar to open the system share sheet for %{title}.
@@ -238,6 +251,7 @@ en:
       group: forms
       title: Forms
       summary: A native Save button, and back skips the form after you submit.
+      docs: https://rubynative.com/docs/forms
       navbar: New note
       body: Write something and tap Save in the navbar. On the next page, back skips this form and goes straight to the features list.
       placeholder: Notes on what you're reading
@@ -260,6 +274,7 @@ en:
       group: forms
       title: Keyboard toolbar
       summary: Hide the iOS previous, next, and Done bar above the keyboard.
+      docs: https://rubynative.com/docs/keyboard
       navbar: Keyboard toolbar
       body_showing: Tap a field. The toolbar is showing on this page. iOS only; Android has no such bar.
       body_hidden: Tap a field. The toolbar is hidden on this page. iOS only; Android has no such bar.
@@ -274,6 +289,7 @@ en:
       group: forms
       title: Barcode scanner
       summary: Scan a barcode or QR code straight into a field.
+      docs: https://rubynative.com/docs/barcode-scanner
       navbar: Barcode scanner
       body: Point the camera at a book's barcode or any QR code. The value lands in the field.
       placeholder: Scanned value
@@ -286,6 +302,7 @@ en:
       group: forms
       title: Photo uploads
       summary: File inputs open the native camera and photo picker.
+      docs: https://rubynative.com/docs/permissions#when-you-need-them
       navbar: Photo uploads
       body: A plain file input. In the app it offers the camera and photo library. Nothing is uploaded here.
       code: |
@@ -295,6 +312,7 @@ en:
       group: device
       title: Device info
       summary: Know when you're in the app, on which platform and version.
+      docs: https://rubynative.com/docs/setup#read-app-and-device-details
       navbar: Device info
       heading: This device
       code: |
