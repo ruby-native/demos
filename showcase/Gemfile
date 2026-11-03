@@ -61,4 +61,7 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Reloads the open page, in a browser or the app, when a view, CSS, or JS file changes.
+  gem "hotwire-spark"
 end
