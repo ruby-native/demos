@@ -1,13 +1,14 @@
 <% content_for :title, @feature.title %>
 
 <%= native_navbar_tag feature_t("navbar") %>
-<%= native_fab_tag icons: { ios: "plus", android: "add" }, href: new_book_path, color: :tint %>
+<%= native_fab_tag icons: { ios: "plus", android: "add" }, click: "#fab-action", color: :tint %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
   <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body_html") %></p>
-  <%= link_to feature_t("link"), new_book_path, class: "native-hidden #{feature_button_class(:primary)}" %>
+  <%# The floating button clicks this. It's the web's version of the button. %>
+  <button type="button" id="fab-action" onclick="window.RubyNative?.toast(<%= feature_t("toast").to_json %>)" class="native-hidden <%= feature_button_class(:primary) %>"><%= feature_t("button") %></button>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

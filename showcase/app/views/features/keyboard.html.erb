@@ -9,8 +9,8 @@
 <%= render layout: "features/demo" do %>
   <p class="text-[0.9375rem] text-stone-600"><%= toolbar ? feature_t("body_showing") : feature_t("body_hidden") %></p>
   <% field = "block w-full rounded-xl bg-white px-3.5 py-3 text-base ring-1 ring-stone-950/10 placeholder:text-stone-400 focus:outline-2 focus:outline-accent-600 -outline-offset-1" %>
-  <input type="text" placeholder="<%= feature_t("title_placeholder") %>" class="<%= field %>">
-  <input type="text" placeholder="<%= feature_t("author_placeholder") %>" class="<%= field %>">
+  <input type="text" placeholder="<%= feature_t("first_placeholder") %>" class="<%= field %>">
+  <input type="text" placeholder="<%= feature_t("last_placeholder") %>" class="<%= field %>">
   <%= link_to toolbar ? feature_t("hide") : feature_t("show"), feature_path(@feature, toolbar: (toolbar ? nil : "on")),
         class: feature_button_class, data: { turbo_action: "replace" } %>
 <% end %>

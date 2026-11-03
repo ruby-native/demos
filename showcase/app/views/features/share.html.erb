@@ -1,15 +1,13 @@
 <% content_for :title, @feature.title %>
 
-<% book = Current.user.books.first %>
-
 <%= native_navbar_tag feature_t("navbar") do |navbar| %>
-  <% navbar.share_button url: (book ? book_url(book) : features_url) %>
+  <% navbar.share_button %>
 <% end %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600"><%= book ? feature_t("body_with_book", title: book.title) : feature_t("body") %> <%= feature_t("body_note_html") %></p>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %> <%= feature_t("body_note_html") %></p>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

@@ -1,13 +1,11 @@
 <% content_for :title, @feature.title %>
 
-<% shelves = feature_t("shelves").stringify_keys %>
-<% shelf = shelves.key?(params[:shelf]) ? params[:shelf] : "reading" %>
-<% scope = { "reading" => :currently_reading, "want" => :want_to_read, "finished" => :finished }.fetch(shelf) %>
-<% books = Current.user.books.public_send(scope).limit(5) %>
+<% segments = feature_t("segments").stringify_keys %>
+<% segment = segments.key?(params[:segment]) ? params[:segment] : segments.keys.first %>
 
 <%= native_navbar_tag do |navbar| %>
-  <% shelves.each do |key, label| %>
-    <% navbar.segment label, href: feature_path(@feature, shelf: key), selected: key == shelf %>
+  <% segments.each do |key, label| %>
+    <% navbar.segment label, href: feature_path(@feature, segment: key), selected: key == segment %>
   <% end %>
 <% end %>
 
@@ -16,22 +14,11 @@
 <%= render layout: "features/demo" do %>
   <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
   <nav class="native-hidden flex gap-2">
-    <% shelves.each do |key, label| %>
-      <%= link_to label, feature_path(@feature, shelf: key), class: "rounded-full px-3 py-1 text-[0.8125rem] font-semibold #{key == shelf ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"}" %>
+    <% segments.each do |key, label| %>
+      <%= link_to label, feature_path(@feature, segment: key), class: "rounded-full px-3 py-1 text-[0.8125rem] font-semibold #{key == segment ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"}" %>
     <% end %>
   </nav>
-  <% if books.any? %>
-    <ol class="divide-y divide-stone-950/5">
-      <% books.each do |book| %>
-        <li class="py-2.5">
-          <p class="text-[0.9375rem] font-medium text-stone-900 truncate"><%= book.title %></p>
-          <p class="text-[0.8125rem] text-stone-500 truncate"><%= book.author %></p>
-        </li>
-      <% end %>
-    </ol>
-  <% else %>
-    <p class="text-[0.875rem] text-stone-500"><%= feature_t("empty") %></p>
-  <% end %>
+  <p class="font-display text-2xl font-semibold text-stone-900"><%= feature_t("selected", segment: segments[segment].downcase) %></p>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

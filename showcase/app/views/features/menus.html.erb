@@ -1,13 +1,12 @@
 <% content_for :title, @feature.title %>
 
-<% statuses = feature_t("statuses").stringify_keys %>
-<% icons = { "want" => { ios: "bookmark", android: "bookmark" }, "reading" => { ios: "book", android: "menu_book" }, "finished" => { ios: "checkmark.circle", android: "check_circle" } } %>
+<% options = feature_t("options").stringify_keys %>
 
 <%= native_navbar_tag feature_t("navbar") %>
 
 <%= native_menu_tag anchor: "#menu-pill" do |menu| %>
-  <% statuses.each do |key, label| %>
-    <% menu.item label, click: "#menu-#{key}", icons: icons[key] %>
+  <% options.each do |key, label| %>
+    <% menu.item label, click: "#menu-#{key}", icons: { ios: "circle.fill", android: "circle" } %>
   <% end %>
 <% end %>
 
@@ -22,9 +21,9 @@
     </span>
   </div>
   <%# The menu items click these. They're the web's version of the menu. %>
-  <div class="native-hidden space-y-3">
-    <% statuses.each do |key, label| %>
-      <button type="button" id="menu-<%= key %>" onclick="window.RubyNative?.toast(<%= feature_t("moved_toast", status: label.downcase).to_json %>)" class="<%= feature_button_class %>"><%= label %></button>
+  <div class="native-hidden flex flex-col gap-3">
+    <% options.each do |key, label| %>
+      <button type="button" id="menu-<%= key %>" onclick="window.RubyNative?.toast(<%= feature_t("picked_toast", option: label.downcase).to_json %>)" class="<%= feature_button_class %>"><%= label %></button>
     <% end %>
   </div>
 <% end %>

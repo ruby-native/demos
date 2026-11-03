@@ -1,8 +1,9 @@
 <% content_for :title, @feature.title %>
 
 <% sorts = feature_t("sorts").stringify_keys %>
-<% sort = sorts.key?(params[:sort]) ? params[:sort] : "recent" %>
-<% books = Current.user.books.order(sort == "recent" ? { created_at: :desc } : sort.to_sym).limit(5) %>
+<% sort = sorts.key?(params[:sort]) ? params[:sort] : "a_to_z" %>
+<% items = feature_t("items").sort %>
+<% items.reverse! if sort == "z_to_a" %>
 
 <%= native_navbar_tag do |navbar| %>
   <% navbar.button position: :title do |menu| %>
@@ -22,11 +23,8 @@
     <% end %>
   </nav>
   <ol class="divide-y divide-stone-950/5">
-    <% books.each do |book| %>
-      <li class="py-2.5">
-        <p class="text-[0.9375rem] font-medium text-stone-900 truncate"><%= book.title %></p>
-        <p class="text-[0.8125rem] text-stone-500 truncate"><%= book.author %></p>
-      </li>
+    <% items.each do |item| %>
+      <li class="py-2.5 text-[0.9375rem] font-medium text-stone-900"><%= item %></li>
     <% end %>
   </ol>
 <% end %>

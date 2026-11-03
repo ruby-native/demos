@@ -30,7 +30,7 @@ en:
           url: https://rubynative.com/docs/push-notifications
 
     intro:
-      web_note: This is a native feature. Open Shelf in the Ruby Native app to try it.
+      web_note: This is a native feature. Open this page in the Ruby Native app to try it.
     demo:
       heading: Try it
     code:
@@ -64,11 +64,16 @@ en:
       title: Title menu
       summary: Turn the navbar title into a dropdown, like a sort picker.
       docs: https://rubynative.com/docs/navbar#title-menu
-      body: Tap the title to sort your books. The selected item labels the title.
+      body: Tap the title to change the order. The selected item labels the title.
       sorts:
-        recent: Recently added
-        title: Title
-        author: Author
+        a_to_z: A to Z
+        z_to_a: Z to A
+      items:
+        - Alpha
+        - Bravo
+        - Charlie
+        - Delta
+        - Echo
       code: |
         <%= native_navbar_tag do |navbar| %>
           <% navbar.button position: :title do |menu| %>
@@ -82,27 +87,17 @@ en:
       title: Segmented control
       summary: A native segmented control centered in the navbar.
       docs: https://rubynative.com/docs/navbar#segments
-      body: Switch shelves from the navbar. Each switch replaces the page, so back doesn't walk through every tap.
-      empty: Nothing on this shelf yet.
-      shelves:
-        reading: Reading
-        want: Want to read
-        finished: Finished
+      body: Switch segments from the navbar. Each switch replaces the page, so back doesn't walk through every tap.
+      selected: You're on the %{segment} segment.
+      segments:
+        first: First
+        second: Second
+        third: Third
       code: |
         <%= native_navbar_tag do |navbar| %>
-          <% navbar.segment "Fiction", href: "?shelf=fiction", selected: true %>
-          <% navbar.segment "Nonfiction", href: "?shelf=nonfiction" %>
+          <% navbar.segment "First", href: "?segment=first", selected: true %>
+          <% navbar.segment "Second", href: "?segment=second" %>
         <% end %>
-
-    root:
-      group: navigation
-      title: Root pages
-      summary: Land a page with nothing behind it and no back button.
-      docs: https://rubynative.com/docs/root-pages
-      navbar: Root page
-      body: There's no back button up there. This page replaced everything behind it, the way a sign-in or onboarding screen should land.
-      code: |
-        <%= native_presentation_tag :root %>
 
     pull_to_refresh:
       group: navigation
@@ -137,9 +132,9 @@ en:
       navbar: Toasts
       body_html: Render one with <code>native_toast_tag</code>, usually from the flash, or call the JavaScript API.
       default: Default
-      default_toast: Added to your shelf
+      default_toast: Saved
       icon: Custom icon
-      icon_toast: Reading goal unlocked
+      icon_toast: Achievement unlocked
       no_icon: No icon
       no_icon_toast: Synced with your other devices
       system: System appearance
@@ -167,7 +162,7 @@ en:
         impact: Impact
         selection: Selection
       code: |
-        <%= button_to "Delete", book, method: :delete,
+        <%= button_to "Delete", record, method: :delete,
               data: native_haptic_data(:warning) %>
 
         <script>RubyNative.haptic("selection")</script>
@@ -178,7 +173,7 @@ en:
       summary: Ask for a rating at a happy moment. The system decides when to show it.
       docs: https://rubynative.com/docs/review
       navbar: Reviews
-      body: Shelf asks when you finish a book. Apple and Google limit how often the prompt appears, so tapping this may do nothing at all. That's expected.
+      body: Apple and Google limit how often the prompt appears, so tapping this may do nothing at all. That's expected.
       button: Ask for a review
       code: |
         <%= native_review_tag %>
@@ -191,8 +186,8 @@ en:
       summary: Counts on a tab and on the app icon.
       docs: https://rubynative.com/docs/badges#javascript-api
       navbar: Badges
-      body: The Library tab shows how many books you want to read. Change it, or the app icon badge, from here. The next page you visit puts the Library count back.
-      tab: Set the Library badge to 9
+      body: Set a count on a tab or on the app icon. The next page you visit puts the tab's own count back.
+      tab: Set the tab badge to 9
       home: Set the app icon badge to 3
       clear: Clear both
       code: |
@@ -206,19 +201,19 @@ en:
       summary: A native menu that pops out of any element on the page.
       docs: https://rubynative.com/docs/menus
       navbar: Anchored menus
-      body: Tap the pill. Shelf uses this for the status on every book page.
-      pill: Change status
-      moved_toast: Moved to %{status}
-      statuses:
-        want: Want to read
-        reading: Reading
-        finished: Finished
+      body: Tap the pill to open a menu anchored to it.
+      pill: Pick a color
+      picked_toast: You picked %{option}
+      options:
+        red: Red
+        green: Green
+        blue: Blue
       code: |
-        <span id="status-pill">Want to read</span>
+        <span id="color-pill">Pick a color</span>
 
-        <%= native_menu_tag anchor: "#status-pill" do |menu| %>
-          <% menu.item "Start reading", click: "#start-reading" %>
-          <% menu.item "Mark as finished", click: "#finish" %>
+        <%= native_menu_tag anchor: "#color-pill" do |menu| %>
+          <% menu.item "Red", click: "#red" %>
+          <% menu.item "Green", click: "#green" %>
         <% end %>
 
     fab:
@@ -227,11 +222,12 @@ en:
       summary: One primary action that floats above the content.
       docs: https://rubynative.com/docs/fab#color
       navbar: Floating action button
-      body_html: "See the button in the corner? Tap it to add a book. <code>color: :tint</code> keeps it in sync with the app's accent color."
-      link: Add a book
+      body_html: "See the button in the corner? Tap it to show a toast. <code>color: :tint</code> keeps it in sync with the app's accent color."
+      button: Show a toast
+      toast: Floating button tapped
       code: |
         <%= native_fab_tag icons: { ios: "plus", android: "add" },
-              href: new_book_path, color: :tint %>
+              href: new_post_path, color: :tint %>
 
     share:
       group: controls
@@ -239,12 +235,11 @@ en:
       summary: The system share sheet, from the navbar or a menu.
       docs: https://rubynative.com/docs/navbar#share-buttons
       navbar: Share
-      body: Tap the share button in the navbar to open the system share sheet.
-      body_with_book: Tap the share button in the navbar to open the system share sheet for %{title}.
+      body: Tap the share button in the navbar to share this page.
       body_note_html: It works even where a web view doesn't support <code>navigator.share</code>.
       code: |
         <%= native_navbar_tag "Share" do |navbar| %>
-          <% navbar.share_button url: book_url(@book) %>
+          <% navbar.share_button url: post_url(@post) %>
         <% end %>
 
     forms:
@@ -254,7 +249,7 @@ en:
       docs: https://rubynative.com/docs/forms
       navbar: New note
       body: Write something and tap Save in the navbar. On the next page, back skips this form and goes straight to the features list.
-      placeholder: Notes on what you're reading
+      placeholder: Write anything
       save: Save
       code: |
         <%= native_form_tag %>
@@ -278,8 +273,8 @@ en:
       navbar: Keyboard toolbar
       body_showing: Tap a field. The toolbar is showing on this page. iOS only; Android has no such bar.
       body_hidden: Tap a field. The toolbar is hidden on this page. iOS only; Android has no such bar.
-      title_placeholder: Title
-      author_placeholder: Author
+      first_placeholder: First name
+      last_placeholder: Last name
       show: Show the toolbar
       hide: Hide the toolbar
       code: |
@@ -291,7 +286,7 @@ en:
       summary: Scan a barcode or QR code straight into a field.
       docs: https://rubynative.com/docs/barcode-scanner
       navbar: Barcode scanner
-      body: Point the camera at a book's barcode or any QR code. The value lands in the field.
+      body: Point the camera at any barcode or QR code. The value lands in the field.
       placeholder: Scanned value
       button: Scan
       code: |
@@ -318,5 +313,5 @@ en:
       code: |
         <% if native_app? %>
           <%= native_platform %> <%= native_os_version %>
-          Shelf <%= native_app_version %> (<%= native_app_build %>)
+          Version <%= native_app_version %> (<%= native_app_build %>)
         <% end %>
