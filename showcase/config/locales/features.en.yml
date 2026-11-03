@@ -40,23 +40,20 @@ en:
     navbar:
       group: navigation
       title: Navbar buttons and menus
-      summary: Native buttons on either side of the bar, with dropdown menus.
+      summary: Native buttons in the bar, with dropdown menus.
       navbar: Navbar
-      body: Tap Info on the left, or open the menu on the right. Menu items can visit a page, click an element on this page, or share.
+      body: Tap Info, or open the menu next to it to share this page or show a toast. Buttons on the left only appear on a tab's first screen, where there's no back button.
       info: Info
       info_toast: Info tapped
       more: More
-      add_book: Add a book
-      see_stats: See your stats
-      delete: Delete everything
-      delete_toast: Just kidding, nothing was deleted
+      toast: Show a toast
+      toast_message: Sent from the menu
       code: |
         <%= native_navbar_tag "Navbar" do |navbar| %>
-          <% navbar.button "Info", icon: "info.circle", click: "#info", position: :leading %>
+          <% navbar.button "Info", icon: "info.circle", click: "#info" %>
           <% navbar.button "More", icon: "ellipsis.circle" do |menu| %>
-            <% menu.item "Edit", href: edit_path, icon: "pencil" %>
             <% menu.share_item %>
-            <% menu.item "Delete", click: "#delete", destructive: true %>
+            <% menu.item "Show a toast", click: "#toast" %>
           <% end %>
         <% end %>
 

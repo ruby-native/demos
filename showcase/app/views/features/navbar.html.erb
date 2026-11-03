@@ -1,12 +1,10 @@
 <% content_for :title, @feature.title %>
 
 <%= native_navbar_tag feature_t("navbar") do |navbar| %>
-  <% navbar.button feature_t("info"), icons: { ios: "info.circle", android: "info" }, click: "#navbar-info", position: :leading %>
+  <% navbar.button feature_t("info"), icons: { ios: "info.circle", android: "info" }, click: "#navbar-info" %>
   <% navbar.button feature_t("more"), icons: { ios: "ellipsis.circle", android: "more_vert" } do |menu| %>
-    <% menu.item feature_t("add_book"), href: new_book_path, icons: { ios: "plus", android: "add" } %>
-    <% menu.item feature_t("see_stats"), href: stats_path, icons: { ios: "chart.bar", android: "bar_chart" } %>
     <% menu.share_item %>
-    <% menu.item feature_t("delete"), click: "#navbar-delete", icons: { ios: "trash", android: "delete" }, destructive: true %>
+    <% menu.item feature_t("toast"), click: "#navbar-toast", icons: { ios: "text.bubble", android: "chat_bubble" } %>
   <% end %>
 <% end %>
 
@@ -14,9 +12,11 @@
 
 <%= render layout: "features/demo" do %>
   <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
-  <%# The navbar clicks these. On the web they're the only way to try the actions. %>
-  <button type="button" id="navbar-info" onclick="window.RubyNative?.toast(<%= feature_t("info_toast").to_json %>)" class="<%= feature_button_class %>"><%= feature_t("info") %></button>
-  <button type="button" id="navbar-delete" onclick="window.RubyNative?.haptic('warning'); window.RubyNative?.toast(<%= { message: feature_t("delete_toast"), icon: false }.to_json %>)" class="<%= feature_button_class %> text-red-600!"><%= feature_t("delete") %></button>
+  <%# The navbar clicks these. native-hidden keeps them out of the app, where the navbar is the only copy. %>
+  <div class="native-hidden space-y-3">
+    <button type="button" id="navbar-info" onclick="window.RubyNative?.toast(<%= feature_t("info_toast").to_json %>)" class="<%= feature_button_class %>"><%= feature_t("info") %></button>
+    <button type="button" id="navbar-toast" onclick="window.RubyNative?.toast(<%= feature_t("toast_message").to_json %>)" class="<%= feature_button_class %>"><%= feature_t("toast") %></button>
+  </div>
 <% end %>
 
 <%= render "features/code", feature: @feature %>
