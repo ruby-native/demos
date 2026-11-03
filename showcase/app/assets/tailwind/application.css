@@ -38,6 +38,21 @@
   h1, h2 {
     font-family: var(--font-display);
   }
+
+  /* In the app, a long-press shouldn't select text or pop the link and image
+     preview sheet. The gem only does this for buttons. */
+  [data-native-app] body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  [data-native-app] a,
+  [data-native-app] img {
+    -webkit-touch-callout: none;
+  }
+  [data-native-app] :is(input, textarea, [contenteditable]) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
 
 /* Dark mode.
