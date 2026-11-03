@@ -1,12 +1,12 @@
 <% content_for :title, @feature.title %>
 
-<%= native_navbar_tag "Reviews" %>
+<%= native_navbar_tag feature_t("navbar") %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Shelf asks when you finish a book. Apple and Google limit how often the prompt appears, so tapping this may do nothing at all. That's expected.</p>
-  <button type="button" onclick="window.RubyNative?.requestReview()" class="<%= feature_button_class(:primary) %>">Ask for a review</button>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
+  <button type="button" onclick="window.RubyNative?.requestReview()" class="<%= feature_button_class(:primary) %>"><%= feature_t("button") %></button>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

@@ -1,14 +1,14 @@
-<% content_for :title, "Features" %>
+<% content_for :title, t(".title") %>
 
-<%= native_navbar_tag "Features" %>
+<%= native_navbar_tag t(".title") %>
 
 <div class="px-5 pt-6">
-  <p class="text-[1.0625rem] text-stone-600 text-pretty">Everything Shelf gets from Ruby Native, one screen at a time. Each one shows the helper behind it.</p>
+  <p class="text-[1.0625rem] text-stone-600 text-pretty"><%= t(".intro") %></p>
 </div>
 
 <% Feature.grouped.each do |group, features| %>
   <section class="mt-8">
-    <%= render "shared/section_label", text: group %>
+    <%= render "shared/section_label", text: t("features.groups.#{group}") %>
     <ul role="list" class="mx-5 rounded-2xl bg-white ring-1 ring-stone-950/5 divide-y divide-stone-950/5 overflow-hidden">
       <% features.each do |feature| %>
         <li>
@@ -28,15 +28,15 @@
 <% end %>
 
 <section class="mt-8">
-  <%= render "shared/section_label", text: "In the docs" %>
-  <p class="px-5 -mt-1 mb-3 text-[0.875rem] text-stone-500 text-pretty">These need accounts with Apple, Google, or a sign-in provider, so Shelf doesn't demo them.</p>
+  <%= render "shared/section_label", text: t(".docs_heading") %>
+  <p class="px-5 -mt-1 mb-3 text-[0.875rem] text-stone-500 text-pretty"><%= t(".docs_note") %></p>
   <ul role="list" class="mx-5 rounded-2xl bg-white ring-1 ring-stone-950/5 divide-y divide-stone-950/5 overflow-hidden">
-    <% Feature::DOCS.each do |doc| %>
+    <% t(".docs").each_value do |doc| %>
       <li>
-        <%= link_to doc.url, target: "_blank", rel: "noopener", class: "flex items-center gap-3 px-4 py-3.5 active:bg-stone-50 transition-colors" do %>
+        <%= link_to doc[:url], target: "_blank", rel: "noopener", class: "flex items-center gap-3 px-4 py-3.5 active:bg-stone-50 transition-colors" do %>
           <div class="flex-1 min-w-0">
-            <p class="text-[0.9375rem] font-semibold text-stone-900"><%= doc.title %></p>
-            <p class="text-[0.8125rem] text-stone-500 mt-0.5 line-clamp-2"><%= doc.summary %></p>
+            <p class="text-[0.9375rem] font-semibold text-stone-900"><%= doc[:title] %></p>
+            <p class="text-[0.8125rem] text-stone-500 mt-0.5 line-clamp-2"><%= doc[:summary] %></p>
           </div>
           <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="size-5 shrink-0 text-stone-300">
             <path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Z" clip-rule="evenodd"/>

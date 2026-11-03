@@ -1,6 +1,6 @@
 <% content_for :title, @feature.title %>
 
-<% shelves = { "reading" => "Reading", "want" => "Want to read", "finished" => "Finished" } %>
+<% shelves = feature_t("shelves").stringify_keys %>
 <% shelf = shelves.key?(params[:shelf]) ? params[:shelf] : "reading" %>
 <% scope = { "reading" => :currently_reading, "want" => :want_to_read, "finished" => :finished }.fetch(shelf) %>
 <% books = Current.user.books.public_send(scope).limit(5) %>
@@ -14,7 +14,7 @@
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Switch shelves from the navbar. Each switch replaces the page, so back doesn't walk through every tap.</p>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
   <nav class="native-hidden flex gap-2">
     <% shelves.each do |key, label| %>
       <%= link_to label, feature_path(@feature, shelf: key), class: "rounded-full px-3 py-1 text-[0.8125rem] font-semibold #{key == shelf ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"}" %>
@@ -30,7 +30,7 @@
       <% end %>
     </ol>
   <% else %>
-    <p class="text-[0.875rem] text-stone-500">Nothing on this shelf yet.</p>
+    <p class="text-[0.875rem] text-stone-500"><%= feature_t("empty") %></p>
   <% end %>
 <% end %>
 

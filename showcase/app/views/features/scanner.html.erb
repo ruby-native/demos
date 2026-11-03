@@ -1,15 +1,15 @@
 <% content_for :title, @feature.title %>
 
-<%= native_navbar_tag "Barcode scanner" %>
+<%= native_navbar_tag feature_t("navbar") %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Point the camera at a book's barcode or any QR code. The value lands in the field.</p>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
   <div class="flex gap-2">
-    <input type="text" id="scanned-code" placeholder="Scanned value" readonly
+    <input type="text" id="scanned-code" placeholder="<%= feature_t("placeholder") %>" readonly
            class="flex-1 min-w-0 rounded-xl bg-white px-3.5 py-3 text-base ring-1 ring-stone-950/10 placeholder:text-stone-400">
-    <%= native_scan_button_tag "Scan", target: "#scanned-code",
+    <%= native_scan_button_tag feature_t("button"), target: "#scanned-code",
           class: "rounded-xl bg-accent-600 text-white px-4 text-[0.9375rem] font-medium active:scale-[0.99] transition cursor-pointer" %>
   </div>
   <p data-controller="scan-error" hidden class="text-sm text-stone-600"></p>

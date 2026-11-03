@@ -1,6 +1,6 @@
 <% content_for :title, @feature.title %>
 
-<% sorts = { "recent" => "Recently added", "title" => "Title", "author" => "Author" } %>
+<% sorts = feature_t("sorts").stringify_keys %>
 <% sort = sorts.key?(params[:sort]) ? params[:sort] : "recent" %>
 <% books = Current.user.books.order(sort == "recent" ? { created_at: :desc } : sort.to_sym).limit(5) %>
 
@@ -15,7 +15,7 @@
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Tap the title to sort your books. The selected item labels the title.</p>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
   <nav class="native-hidden flex gap-2">
     <% sorts.each do |key, label| %>
       <%= link_to label, feature_path(@feature, sort: key), class: "rounded-full px-3 py-1 text-[0.8125rem] font-semibold #{key == sort ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"}" %>

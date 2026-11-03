@@ -1,6 +1,6 @@
 <% content_for :title, @feature.title %>
 
-<%= native_navbar_tag "Device info" %>
+<%= native_navbar_tag feature_t("navbar") %>
 
 <%= render "features/intro", feature: @feature %>
 
@@ -15,7 +15,7 @@
   }
 %>
 <section class="mt-8">
-  <%= render "shared/section_label", text: "This device" %>
+  <%= render "shared/section_label", text: feature_t("heading") %>
   <dl class="mx-5 rounded-2xl bg-white ring-1 ring-stone-950/5 divide-y divide-stone-950/5">
     <% rows.each do |helper, value| %>
       <div class="flex items-baseline justify-between gap-4 px-4 py-3">

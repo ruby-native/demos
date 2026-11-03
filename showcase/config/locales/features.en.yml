@@ -1,0 +1,307 @@
+# All copy for the Features tab. Every entry with a group: is a row on the
+# index, listed in this order. Its other keys are read by the view of the same
+# name, so features.toasts.body is feature_t("body") in features/toasts.html.erb.
+en:
+  features:
+    groups:
+      navigation: Navigation
+      feedback: Feedback
+      controls: Controls
+      forms: Forms and input
+      device: Device
+
+    index:
+      title: Features
+      intro: Everything Shelf gets from Ruby Native, one screen at a time. Each one shows the helper behind it.
+      docs_heading: In the docs
+      docs_note: These need accounts with Apple, Google, or a sign-in provider, so Shelf doesn't demo them.
+      docs:
+        oauth:
+          title: OAuth
+          summary: Sign in with Google, GitHub, and other providers through the system browser.
+          url: https://rubynative.com/docs/oauth
+        in_app_purchases:
+          title: In-app purchases
+          summary: Subscriptions and one-time purchases through the App Store and Google Play.
+          url: https://rubynative.com/docs/in-app-purchases
+        push_notifications:
+          title: Push notifications
+          summary: Register devices and send notifications from your Rails app.
+          url: https://rubynative.com/docs/push-notifications
+
+    intro:
+      web_note: This is a native feature. Open Shelf in the Ruby Native app to try it.
+    demo:
+      heading: Try it
+    code:
+      heading: Code
+    back_to_features: Back to all features
+
+    navbar:
+      group: navigation
+      title: Navbar buttons and menus
+      summary: Native buttons on either side of the bar, with dropdown menus.
+      navbar: Navbar
+      body: Tap Info on the left, or open the menu on the right. Menu items can visit a page, click an element on this page, or share.
+      info: Info
+      info_toast: Info tapped
+      more: More
+      add_book: Add a book
+      see_stats: See your stats
+      delete: Delete everything
+      delete_toast: Just kidding, nothing was deleted
+      code: |
+        <%= native_navbar_tag "Navbar" do |navbar| %>
+          <% navbar.button "Info", icon: "info.circle", click: "#info", position: :leading %>
+          <% navbar.button "More", icon: "ellipsis.circle" do |menu| %>
+            <% menu.item "Edit", href: edit_path, icon: "pencil" %>
+            <% menu.share_item %>
+            <% menu.item "Delete", click: "#delete", destructive: true %>
+          <% end %>
+        <% end %>
+
+    title_menu:
+      group: navigation
+      title: Title menu
+      summary: Turn the navbar title into a dropdown, like a sort picker.
+      body: Tap the title to sort your books. The selected item labels the title.
+      sorts:
+        recent: Recently added
+        title: Title
+        author: Author
+      code: |
+        <%= native_navbar_tag do |navbar| %>
+          <% navbar.button position: :title do |menu| %>
+            <% menu.item "Newest", href: "?sort=newest", selected: true %>
+            <% menu.item "Oldest", href: "?sort=oldest" %>
+          <% end %>
+        <% end %>
+
+    segments:
+      group: navigation
+      title: Segmented control
+      summary: A native segmented control centered in the navbar.
+      body: Switch shelves from the navbar. Each switch replaces the page, so back doesn't walk through every tap.
+      empty: Nothing on this shelf yet.
+      shelves:
+        reading: Reading
+        want: Want to read
+        finished: Finished
+      code: |
+        <%= native_navbar_tag do |navbar| %>
+          <% navbar.segment "Fiction", href: "?shelf=fiction", selected: true %>
+          <% navbar.segment "Nonfiction", href: "?shelf=nonfiction" %>
+        <% end %>
+
+    root:
+      group: navigation
+      title: Root pages
+      summary: Land a page with nothing behind it and no back button.
+      navbar: Root page
+      body: There's no back button up there. This page replaced everything behind it, the way a sign-in or onboarding screen should land.
+      code: |
+        <%= native_presentation_tag :root %>
+
+    pull_to_refresh:
+      group: navigation
+      title: Pull to refresh
+      summary: On for every page by default. Turn it off where it gets in the way.
+      navbar: Pull to refresh
+      body: Pull down on this page to reload it.
+      body_on: It's on right now.
+      body_off: It's off right now, so pulling only bounces.
+      loaded_at: Loaded at %{time}
+      turn_off: Turn it off
+      turn_on: Turn it back on
+      code: |
+        <%= native_navbar_tag "Map", pull_to_refresh: false %>
+
+    external_links:
+      group: navigation
+      title: External links
+      summary: Links to other sites open in an in-app browser.
+      navbar: External links
+      body: Links to your own domain stay in the app. Anything else opens in an in-app browser your users can close to get right back here.
+      link: Open rubynative.com
+      code: |
+        <%= link_to "Ruby Native", "https://rubynative.com", target: "_blank" %>
+
+    toasts:
+      group: feedback
+      title: Toasts
+      summary: Transient native messages that float above everything.
+      navbar: Toasts
+      body_html: Render one with <code>native_toast_tag</code>, usually from the flash, or call the JavaScript API.
+      default: Default
+      default_toast: Added to your shelf
+      icon: Custom icon
+      icon_toast: Reading goal unlocked
+      no_icon: No icon
+      no_icon_toast: Synced with your other devices
+      system: System appearance
+      system_toast: Back online
+      long: Ten seconds
+      long_toast: This one sticks around for ten seconds
+      code: |
+        <%= native_toast_tag flash[:notice] %>
+
+        <script>
+          RubyNative.toast({ message: "Saved.", appearance: "system" })
+        </script>
+
+    haptics:
+      group: feedback
+      title: Haptics
+      summary: Taps you can feel on buttons, links, and form submissions.
+      navbar: Haptics
+      body: Tap each one and feel the difference.
+      types:
+        success: Success
+        warning: Warning
+        error: Error
+        impact: Impact
+        selection: Selection
+      code: |
+        <%= button_to "Delete", book, method: :delete,
+              data: native_haptic_data(:warning) %>
+
+        <script>RubyNative.haptic("selection")</script>
+
+    review:
+      group: feedback
+      title: App Store reviews
+      summary: Ask for a rating at a happy moment. The system decides when to show it.
+      navbar: Reviews
+      body: Shelf asks when you finish a book. Apple and Google limit how often the prompt appears, so tapping this may do nothing at all. That's expected.
+      button: Ask for a review
+      code: |
+        <%= native_review_tag %>
+
+        <script>RubyNative.requestReview()</script>
+
+    badges:
+      group: feedback
+      title: Badges
+      summary: Counts on a tab and on the app icon.
+      navbar: Badges
+      body: The Library tab shows how many books you want to read. Change it, or the app icon badge, from here. The next page you visit puts the Library count back.
+      tab: Set the Library badge to 9
+      home: Set the app icon badge to 3
+      clear: Clear both
+      code: |
+        <%= native_badge_tag(tab: @unread_count, home: @unread_count) %>
+
+        <script>RubyNative.setBadge({ tab: 3, home: 3 })</script>
+
+    menus:
+      group: controls
+      title: Anchored menus
+      summary: A native menu that pops out of any element on the page.
+      navbar: Anchored menus
+      body: Tap the pill. Shelf uses this for the status on every book page.
+      pill: Change status
+      moved_toast: Moved to %{status}
+      statuses:
+        want: Want to read
+        reading: Reading
+        finished: Finished
+      code: |
+        <span id="status-pill">Want to read</span>
+
+        <%= native_menu_tag anchor: "#status-pill" do |menu| %>
+          <% menu.item "Start reading", click: "#start-reading" %>
+          <% menu.item "Mark as finished", click: "#finish" %>
+        <% end %>
+
+    fab:
+      group: controls
+      title: Floating action button
+      summary: One primary action that floats above the content.
+      navbar: Floating action button
+      body_html: "See the button in the corner? Tap it to add a book. <code>color: :tint</code> keeps it in sync with the app's accent color."
+      link: Add a book
+      code: |
+        <%= native_fab_tag icons: { ios: "plus", android: "add" },
+              href: new_book_path, color: :tint %>
+
+    share:
+      group: controls
+      title: Share sheet
+      summary: The system share sheet, from the navbar or a menu.
+      navbar: Share
+      body: Tap the share button in the navbar to open the system share sheet.
+      body_with_book: Tap the share button in the navbar to open the system share sheet for %{title}.
+      body_note_html: It works even where a web view doesn't support <code>navigator.share</code>.
+      code: |
+        <%= native_navbar_tag "Share" do |navbar| %>
+          <% navbar.share_button url: book_url(@book) %>
+        <% end %>
+
+    forms:
+      group: forms
+      title: Forms
+      summary: A native Save button, and back skips the form after you submit.
+      navbar: New note
+      body: Write something and tap Save in the navbar. On the next page, back skips this form and goes straight to the features list.
+      placeholder: Notes on what you're reading
+      save: Save
+      code: |
+        <%= native_form_tag %>
+        <%= native_navbar_tag "New note" do |navbar| %>
+          <% navbar.submit_button title: "Save" %>
+        <% end %>
+
+    submitted_form:
+      notice: Note saved
+      navbar: Note saved
+      native_heading: Now tap back
+      native_body: You'll land on the features list, not the form you just submitted.
+      web_heading: Saved
+      web_body: In the app, back skips the form and lands on the features list.
+
+    keyboard:
+      group: forms
+      title: Keyboard toolbar
+      summary: Hide the iOS previous, next, and Done bar above the keyboard.
+      navbar: Keyboard toolbar
+      body_showing: Tap a field. The toolbar is showing on this page. iOS only; Android has no such bar.
+      body_hidden: Tap a field. The toolbar is hidden on this page. iOS only; Android has no such bar.
+      title_placeholder: Title
+      author_placeholder: Author
+      show: Show the toolbar
+      hide: Hide the toolbar
+      code: |
+        <%= native_keyboard_tag(toolbar: false) %>
+
+    scanner:
+      group: forms
+      title: Barcode scanner
+      summary: Scan a barcode or QR code straight into a field.
+      navbar: Barcode scanner
+      body: Point the camera at a book's barcode or any QR code. The value lands in the field.
+      placeholder: Scanned value
+      button: Scan
+      code: |
+        <%= text_field_tag :code, nil, id: "code" %>
+        <%= native_scan_button_tag "Scan", target: "#code" %>
+
+    uploads:
+      group: forms
+      title: Photo uploads
+      summary: File inputs open the native camera and photo picker.
+      navbar: Photo uploads
+      body: A plain file input. In the app it offers the camera and photo library. Nothing is uploaded here.
+      code: |
+        <%= form.file_field :cover, accept: "image/*" %>
+
+    device:
+      group: device
+      title: Device info
+      summary: Know when you're in the app, on which platform and version.
+      navbar: Device info
+      heading: This device
+      code: |
+        <% if native_app? %>
+          <%= native_platform %> <%= native_os_version %>
+          Shelf <%= native_app_version %> (<%= native_app_build %>)
+        <% end %>

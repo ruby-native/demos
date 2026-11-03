@@ -1,16 +1,23 @@
 <% content_for :title, @feature.title %>
 
-<%= native_navbar_tag "Toasts" %>
+<%= native_navbar_tag feature_t("navbar") %>
 
 <%= render "features/intro", feature: @feature %>
 
+<% trophy = native_platform == "android" ? "emoji_events" : "trophy.fill" %>
+<% toasts = {
+     default: feature_t("default_toast"),
+     icon: { message: feature_t("icon_toast"), icon: trophy },
+     no_icon: { message: feature_t("no_icon_toast"), icon: false },
+     system: { message: feature_t("system_toast"), appearance: "system" },
+     long: { message: feature_t("long_toast"), duration: 10 }
+   } %>
+
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Render one with <code>native_toast_tag</code>, usually from the flash, or call the JavaScript API.</p>
-  <button type="button" onclick="window.RubyNative?.toast('Added to your shelf')" class="<%= feature_button_class(:primary) %>">Default</button>
-  <button type="button" onclick="window.RubyNative?.toast({ message: 'Reading goal unlocked', icon: <%= native_platform == "android" ? "'emoji_events'" : "'trophy.fill'" %> })" class="<%= feature_button_class %>">Custom icon</button>
-  <button type="button" onclick="window.RubyNative?.toast({ message: 'Synced with your other devices', icon: false })" class="<%= feature_button_class %>">No icon</button>
-  <button type="button" onclick="window.RubyNative?.toast({ message: 'Back online', appearance: 'system' })" class="<%= feature_button_class %>">System appearance</button>
-  <button type="button" onclick="window.RubyNative?.toast({ message: 'This one sticks around for ten seconds', duration: 10 })" class="<%= feature_button_class %>">Ten seconds</button>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body_html") %></p>
+  <% toasts.each_with_index do |(key, toast), index| %>
+    <button type="button" onclick="window.RubyNative?.toast(<%= toast.to_json %>)" class="<%= feature_button_class(index.zero? ? :primary : :secondary) %>"><%= feature_t("#{key}") %></button>
+  <% end %>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

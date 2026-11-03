@@ -1,22 +1,22 @@
 <% content_for :title, @feature.title %>
 
-<%= native_navbar_tag "Navbar" do |navbar| %>
-  <% navbar.button "Info", icons: { ios: "info.circle", android: "info" }, click: "#navbar-info", position: :leading %>
-  <% navbar.button "More", icons: { ios: "ellipsis.circle", android: "more_vert" } do |menu| %>
-    <% menu.item "Add a book", href: new_book_path, icons: { ios: "plus", android: "add" } %>
-    <% menu.item "See your stats", href: stats_path, icons: { ios: "chart.bar", android: "bar_chart" } %>
+<%= native_navbar_tag feature_t("navbar") do |navbar| %>
+  <% navbar.button feature_t("info"), icons: { ios: "info.circle", android: "info" }, click: "#navbar-info", position: :leading %>
+  <% navbar.button feature_t("more"), icons: { ios: "ellipsis.circle", android: "more_vert" } do |menu| %>
+    <% menu.item feature_t("add_book"), href: new_book_path, icons: { ios: "plus", android: "add" } %>
+    <% menu.item feature_t("see_stats"), href: stats_path, icons: { ios: "chart.bar", android: "bar_chart" } %>
     <% menu.share_item %>
-    <% menu.item "Delete everything", click: "#navbar-delete", icons: { ios: "trash", android: "delete" }, destructive: true %>
+    <% menu.item feature_t("delete"), click: "#navbar-delete", icons: { ios: "trash", android: "delete" }, destructive: true %>
   <% end %>
 <% end %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Tap Info on the left, or open the menu on the right. Menu items can visit a page, click an element on this page, or share.</p>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
   <%# The navbar clicks these. On the web they're the only way to try the actions. %>
-  <button type="button" id="navbar-info" onclick="window.RubyNative?.toast('Info tapped')" class="<%= feature_button_class %>">Info</button>
-  <button type="button" id="navbar-delete" onclick="window.RubyNative?.haptic('warning'); window.RubyNative?.toast({ message: 'Just kidding, nothing was deleted', icon: false })" class="<%= feature_button_class %> text-red-600!">Delete everything</button>
+  <button type="button" id="navbar-info" onclick="window.RubyNative?.toast(<%= feature_t("info_toast").to_json %>)" class="<%= feature_button_class %>"><%= feature_t("info") %></button>
+  <button type="button" id="navbar-delete" onclick="window.RubyNative?.haptic('warning'); window.RubyNative?.toast(<%= { message: feature_t("delete_toast"), icon: false }.to_json %>)" class="<%= feature_button_class %> text-red-600!"><%= feature_t("delete") %></button>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

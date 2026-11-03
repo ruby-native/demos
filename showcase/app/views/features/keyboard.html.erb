@@ -2,16 +2,16 @@
 
 <% toolbar = params[:toolbar] == "on" %>
 <%= native_keyboard_tag(toolbar: toolbar) %>
-<%= native_navbar_tag "Keyboard toolbar" %>
+<%= native_navbar_tag feature_t("navbar") %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Tap a field. The toolbar is <%= toolbar ? "showing" : "hidden" %> on this page. iOS only; Android has no such bar.</p>
+  <p class="text-[0.9375rem] text-stone-600"><%= toolbar ? feature_t("body_showing") : feature_t("body_hidden") %></p>
   <% field = "block w-full rounded-xl bg-white px-3.5 py-3 text-base ring-1 ring-stone-950/10 placeholder:text-stone-400 focus:outline-2 focus:outline-accent-600 -outline-offset-1" %>
-  <input type="text" placeholder="Title" class="<%= field %>">
-  <input type="text" placeholder="Author" class="<%= field %>">
-  <%= link_to toolbar ? "Hide the toolbar" : "Show the toolbar", feature_path(@feature, toolbar: (toolbar ? nil : "on")),
+  <input type="text" placeholder="<%= feature_t("title_placeholder") %>" class="<%= field %>">
+  <input type="text" placeholder="<%= feature_t("author_placeholder") %>" class="<%= field %>">
+  <%= link_to toolbar ? feature_t("hide") : feature_t("show"), feature_path(@feature, toolbar: (toolbar ? nil : "on")),
         class: feature_button_class, data: { turbo_action: "replace" } %>
 <% end %>
 

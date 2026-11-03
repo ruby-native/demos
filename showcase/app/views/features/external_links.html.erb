@@ -1,12 +1,12 @@
 <% content_for :title, @feature.title %>
 
-<%= native_navbar_tag "External links" %>
+<%= native_navbar_tag feature_t("navbar") %>
 
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600">Links to your own domain stay in the app. Anything else opens in an in-app browser your users can close to get right back here.</p>
-  <%= link_to "Open rubynative.com", "https://rubynative.com", target: "_blank", rel: "noopener", class: feature_button_class(:primary) %>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
+  <%= link_to feature_t("link"), "https://rubynative.com", target: "_blank", rel: "noopener", class: feature_button_class(:primary) %>
 <% end %>
 
 <%= render "features/code", feature: @feature %>

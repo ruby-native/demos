@@ -4,11 +4,11 @@ class FeaturesController < ApplicationController
 
   def show
     @feature = Feature.find(params[:id])
-    render @feature.slug.underscore
+    render @feature.key
   end
 
   def submit_form
-    redirect_to submitted_form_features_path, notice: "Note saved"
+    redirect_to submitted_form_features_path, notice: t("features.submitted_form.notice")
   end
 
   def submitted_form
