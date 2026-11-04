@@ -204,7 +204,7 @@ en:
       docs: https://rubynative.com/docs/menus
       navbar: Anchored menus
       body: Tap the pill to open a menu anchored to it.
-      pill: Get there by
+      pill: Choose a transportation mode
       picked_toast: You picked %{option}
       options:
         walk: Walk
@@ -212,7 +212,7 @@ en:
         car: Car
         bus: Bus
       code: |
-        <span id="travel-pill">Get there by</span>
+        <span id="travel-pill">Choose a transportation mode</span>
 
         <%= native_menu_tag anchor: "#travel-pill" do |menu| %>
           <% menu.item "Bike", click: "#bike", icons: { ios: "bicycle", android: "directions_bike" } %>
