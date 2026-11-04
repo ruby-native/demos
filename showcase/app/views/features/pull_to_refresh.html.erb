@@ -6,7 +6,7 @@
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %> <%= enabled ? feature_t("body_on") : feature_t("body_off") %></p>
+  <p class="text-[0.9375rem] text-stone-600"><%= enabled ? feature_t("body") : feature_t("body_off") %></p>
   <p class="font-display text-2xl font-semibold tabular-nums text-stone-900"><%= feature_t("loaded_at", time: Time.current.strftime("%-l:%M:%S %P")) %></p>
   <% if enabled %>
     <%= link_to feature_t("turn_off"), feature_path(@feature, pull_to_refresh: "off"), class: feature_button_class, data: { turbo_action: "replace" } %>

@@ -102,7 +102,6 @@ en:
       docs: https://rubynative.com/docs/navbar#pull-to-refresh
       navbar: Pull to refresh
       body: Pull down on this page to reload it.
-      body_on: It's on right now.
       body_off: It's off right now, so pulling only bounces.
       loaded_at: Loaded at %{time}
       turn_off: Turn it off
