@@ -1,12 +1,18 @@
 <% content_for :title, @feature.title %>
 
 <% options = feature_t("options").stringify_keys %>
+<% icons = {
+  "walk" => { ios: "figure.walk", android: "directions_walk" },
+  "bike" => { ios: "bicycle", android: "directions_bike" },
+  "car" => { ios: "car", android: "directions_car" },
+  "bus" => { ios: "bus", android: "directions_bus" }
+} %>
 
 <%= native_navbar_tag feature_t("navbar") %>
 
 <%= native_menu_tag anchor: "#menu-pill" do |menu| %>
   <% options.each do |key, label| %>
-    <% menu.item label, click: "#menu-#{key}", icons: { ios: "circle.fill", android: "circle" } %>
+    <% menu.item label, click: "#menu-#{key}", icons: icons[key] %>
   <% end %>
 <% end %>
 
