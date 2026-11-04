@@ -21,6 +21,8 @@ Rails.application.routes.draw do
 
   resources :features, only: %i[index show] do
     collection do
+      # A /new path, so the app presents the form as a modal.
+      get "forms/new", action: :show, defaults: { id: "forms" }, as: :new_form
       post "forms", action: :submit_form, as: :submit_form
       get "forms/saved", action: :submitted_form, as: :submitted_form
     end
