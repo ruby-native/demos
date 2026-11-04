@@ -1,6 +1,7 @@
 class FeaturesController < ApplicationController
   def index
-    cookies.permanent[:features_seen] = true
+    # A session cookie, so the dot comes back on every app launch.
+    cookies[:features_visited] = true
   end
 
   def show

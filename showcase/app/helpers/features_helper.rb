@@ -1,7 +1,7 @@
 module FeaturesHelper
-  # The Features tab shows a dot until its index is visited once.
+  # The Features tab shows a dot until it's visited, once per app launch.
   def features_tab_dot?
-    !cookies[:features_seen]
+    !cookies[:features_visited]
   end
 
   def feature_button_class(style = :secondary)
