@@ -97,10 +97,10 @@ en:
 
     pull_to_refresh:
       group: navigation
-      title: Pull to refresh
+      title: Pull-to-refresh
       summary: On for every page by default. Turn it off where it gets in the way.
       docs: https://rubynative.com/docs/navbar#pull-to-refresh
-      navbar: Pull to refresh
+      navbar: Pull-to-refresh
       body: Pull down on this page to reload it.
       body_off: It's off right now, so pulling only bounces.
       loaded_at: Loaded at %{time}
@@ -157,10 +157,9 @@ en:
         impact: Impact
         selection: Selection
       code: |
-        <%= button_to "Delete", record, method: :delete,
-              data: native_haptic_data(:warning) %>
+        <%= button_to "Save", record, data: native_haptic_data(:success) %>
 
-        <script>RubyNative.haptic("selection")</script>
+        <script>RubyNative.haptic("success")</script>
 
     review:
       group: feedback
