@@ -64,21 +64,17 @@ en:
       title: Title menu
       summary: Turn the navbar title into a dropdown, like a sort picker.
       docs: https://rubynative.com/docs/navbar#title-menu
-      body: Tap the title to change the order. The selected item labels the title.
-      sorts:
-        a_to_z: A to Z
-        z_to_a: Z to A
-      items:
-        - Alpha
-        - Bravo
-        - Charlie
-        - Delta
-        - Echo
+      body: Tap the title to switch views. The selected item becomes the title.
+      selected: Showing %{view}.
+      views:
+        today: Today
+        week: This week
+        month: This month
       code: |
         <%= native_navbar_tag do |navbar| %>
           <% navbar.button position: :title do |menu| %>
-            <% menu.item "Newest", href: "?sort=newest", selected: true %>
-            <% menu.item "Oldest", href: "?sort=oldest" %>
+            <% menu.item "Today", href: "?view=today", selected: true %>
+            <% menu.item "This week", href: "?view=week" %>
           <% end %>
         <% end %>
 
