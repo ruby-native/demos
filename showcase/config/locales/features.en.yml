@@ -188,7 +188,7 @@ en:
       navbar: Badges
       body: Put a count, a dot, or a letter on a tab, or a count on the app icon. The next page you visit puts the tab's own badge back.
       tab: Set the tab badge to 9
-      dot: Show a dot on the tab
+      dot: Show a dot on Features
       letter: Show the letter N on the tab
       home: Set the app icon badge to 3
       clear: Clear both
