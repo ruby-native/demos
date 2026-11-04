@@ -185,6 +185,7 @@ en:
       dot: Show a dot on Features
       letter: Show the letter N on the tab
       home: Set the app icon badge to 3
+      home_toast: Check your home screen
       clear: Clear both
       code: |
         <%= native_badge_tag(home: @unread_count, tabs: { inbox: @unread_count, features: true }) %>
