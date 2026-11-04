@@ -231,15 +231,18 @@ en:
     share:
       group: controls
       title: Share sheet
-      summary: The system share sheet, from the navbar or a menu.
+      summary: The system share sheet, from the navbar, a menu, or your own button.
       docs: https://rubynative.com/docs/navbar#share-buttons
       navbar: Share
-      body: Tap the share button in the navbar to share this page.
+      body: Tap the share button in the navbar, or the one below, to share this page.
       body_note_html: It works even where a web view doesn't support <code>navigator.share</code>.
+      button: Share this page
       code: |
         <%= native_navbar_tag "Share" do |navbar| %>
           <% navbar.share_button url: post_url(@post) %>
         <% end %>
+
+        <button onclick="RubyNative.share()">Share</button>
 
     forms:
       group: forms

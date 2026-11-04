@@ -8,6 +8,7 @@
 
 <%= render layout: "features/demo" do %>
   <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %> <%= feature_t("body_note_html") %></p>
+  <button type="button" onclick="window.RubyNative?.share()" class="<%= feature_button_class(:primary) %>"><%= feature_t("button") %></button>
 <% end %>
 
 <%= render "features/code", feature: @feature %>
