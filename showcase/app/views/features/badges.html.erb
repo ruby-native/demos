@@ -5,11 +5,11 @@
 <%= render "features/intro", feature: @feature %>
 
 <%= render layout: "features/demo" do %>
-  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %> <%= feature_t("home_note") %></p>
   <button type="button" onclick="window.RubyNative?.setBadge({ tab: 9 })" class="<%= feature_button_class(:primary) %>"><%= feature_t("tab") %></button>
   <button type="button" onclick="window.RubyNative?.setBadge({ tabs: { features: true } })" class="<%= feature_button_class %>"><%= feature_t("dot") %></button>
   <button type="button" onclick="window.RubyNative?.setBadge({ tab: 'N' })" class="<%= feature_button_class %>"><%= feature_t("letter") %></button>
-  <button type="button" onclick="window.RubyNative?.setBadge({ home: 3 }); window.RubyNative?.toast(<%= feature_t("home_toast").to_json %>)" class="<%= feature_button_class %>"><%= feature_t("home") %></button>
+  <button type="button" onclick="document.addEventListener('ruby-native:home-badge', () => window.RubyNative?.toast(<%= feature_t("home_toast").to_json %>), { once: true }); window.RubyNative?.setBadge({ home: 3 })" class="<%= feature_button_class %>"><%= feature_t("home") %></button>
   <button type="button" onclick="window.RubyNative?.setBadge({ home: 0, tab: 0, tabs: { features: 0 } })" class="<%= feature_button_class %>"><%= feature_t("clear") %></button>
 <% end %>
 
