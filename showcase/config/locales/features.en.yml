@@ -186,14 +186,16 @@ en:
       summary: Counts on a tab and on the app icon.
       docs: https://rubynative.com/docs/badges#javascript-api
       navbar: Badges
-      body: Set a count on a tab or on the app icon. The next page you visit puts the tab's own count back.
+      body: Put a count, a dot, or a letter on a tab, or a count on the app icon. The next page you visit puts the tab's own badge back.
       tab: Set the tab badge to 9
+      dot: Show a dot on the tab
+      letter: Show the letter N on the tab
       home: Set the app icon badge to 3
       clear: Clear both
       code: |
-        <%= native_badge_tag(tab: @unread_count, home: @unread_count) %>
+        <%= native_badge_tag(home: @unread_count, tabs: { inbox: @unread_count, features: true }) %>
 
-        <script>RubyNative.setBadge({ tab: 3, home: 3 })</script>
+        <script>RubyNative.setBadge({ tab: "N" })</script>
 
     menus:
       group: controls

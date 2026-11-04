@@ -1,5 +1,6 @@
 class FeaturesController < ApplicationController
   def index
+    cookies.permanent[:features_seen] = true
   end
 
   def show

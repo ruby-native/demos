@@ -25,7 +25,7 @@
     <%# Unconditional on purpose: "" is how sign-out is stated, and "Explore the
         demo" signs a brand-new user in without ever leaving the tab bar. %>
     <%= native_identity_tag(authenticated? ? Current.session.user_id : nil) %>
-    <%= native_badge_tag(tab: authenticated? ? Current.user.books.want_to_read.count : 0) %>
+    <%= native_badge_tag(tabs: { library: authenticated? ? Current.user.books.want_to_read.count : 0, features: features_tab_dot? }) %>
     <%= native_overscroll_tag(top: "var(--color-surface)") %>
 
     <%= render "shared/web_header" if authenticated? && !native_app? %>

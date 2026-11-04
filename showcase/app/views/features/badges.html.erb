@@ -7,6 +7,8 @@
 <%= render layout: "features/demo" do %>
   <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
   <button type="button" onclick="window.RubyNative?.setBadge({ tab: 9 })" class="<%= feature_button_class(:primary) %>"><%= feature_t("tab") %></button>
+  <button type="button" onclick="window.RubyNative?.setBadge({ tab: true })" class="<%= feature_button_class %>"><%= feature_t("dot") %></button>
+  <button type="button" onclick="window.RubyNative?.setBadge({ tab: 'N' })" class="<%= feature_button_class %>"><%= feature_t("letter") %></button>
   <button type="button" onclick="window.RubyNative?.setBadge({ home: 3 })" class="<%= feature_button_class %>"><%= feature_t("home") %></button>
   <button type="button" onclick="window.RubyNative?.setBadge(0)" class="<%= feature_button_class %>"><%= feature_t("clear") %></button>
 <% end %>
