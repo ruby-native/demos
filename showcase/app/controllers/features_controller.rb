@@ -10,7 +10,8 @@ class FeaturesController < ApplicationController
   end
 
   def submit_form
-    redirect_to submitted_form_features_path, notice: t("features.submitted_form.notice")
+    # A param, not the flash, so the note survives a pull-to-refresh.
+    redirect_to submitted_form_features_path(note: params[:note].to_s.strip.first(500).presence), notice: t("features.submitted_form.notice")
   end
 
   def submitted_form

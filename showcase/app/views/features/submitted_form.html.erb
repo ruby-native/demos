@@ -14,4 +14,8 @@
     <p class="mt-1 text-[0.9375rem] text-stone-500 text-pretty max-w-[30ch] mx-auto"><%= t(".web_body") %></p>
     <%= link_to t("features.back_to_features"), features_path, class: "mt-5 inline-block text-[0.9375rem] font-medium text-accent-700" %>
   <% end %>
+
+  <% if params[:note].present? %>
+    <blockquote class="mt-8 rounded-2xl bg-white px-4 py-3.5 text-left text-[0.9375rem] text-stone-800 ring-1 ring-stone-950/5 whitespace-pre-line break-words"><%= params[:note] %></blockquote>
+  <% end %>
 </div>
