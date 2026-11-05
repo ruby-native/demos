@@ -12,13 +12,13 @@ en:
 
     index:
       title: Features
-      intro: Everything Shelf gets from Ruby Native, one screen at a time. Each one shows the helper behind it.
+      intro: Demos of what you can do with Ruby Native.
       docs_heading: In the docs
-      docs_note: These need accounts with Apple, Google, or a sign-in provider, so Shelf doesn't demo them.
+      docs_note: These need accounts with Apple, Google, or a sign-in provider, so they can't be demoed.
       docs:
         oauth:
           title: OAuth
-          summary: Sign in with Google, GitHub, and other providers through the system browser.
+          summary: Sign in with Google, GitHub, and other providers through a secure system browser.
           url: https://rubynative.com/docs/oauth
         in_app_purchases:
           title: In-app purchases
@@ -26,7 +26,7 @@ en:
           url: https://rubynative.com/docs/in-app-purchases
         push_notifications:
           title: Push notifications
-          summary: Register devices and send notifications from your Rails app.
+          summary: Register devices and send notifications from Rails.
           url: https://rubynative.com/docs/push-notifications
 
     intro:
@@ -41,10 +41,10 @@ en:
     navbar:
       group: navigation
       title: Navbar buttons and menus
-      summary: Native buttons in the bar, with dropdown menus.
-      docs: https://rubynative.com/docs/navbar#buttons
+      summary: Native buttons and a dropdown menu.
+      docs: https://rubynative.com/docs/navbar
       navbar: Navbar
-      body: Tap Info, or open the menu next to it to share this page or show a toast. Buttons on the left only appear on a tab's first screen, where there's no back button.
+      body: Tap a button in the upper right to see a dropdown menu or toast.
       info: Info
       info_toast: Info tapped
       more: More
@@ -62,7 +62,7 @@ en:
     title_menu:
       group: navigation
       title: Title menu
-      summary: Turn the navbar title into a dropdown, like a sort picker.
+      summary: Turn the navbar title into a dropdown.
       docs: https://rubynative.com/docs/navbar#title-menu
       body: Tap the title to switch views. The selected item becomes the title.
       selected: Showing %{view}.
@@ -81,9 +81,9 @@ en:
     segments:
       group: navigation
       title: Segmented control
-      summary: A native segmented control centered in the navbar.
+      summary: A segmented control centered in the navbar.
       docs: https://rubynative.com/docs/navbar#segments
-      body: Switch segments from the navbar. Each switch replaces the page, so back doesn't walk through every tap.
+      body: Switch segments from the navbar. Each switch replaces the page, so tapping back goes to the previous screen.
       selected: You're on the %{segment} segment.
       segments:
         first: First
@@ -98,14 +98,14 @@ en:
     pull_to_refresh:
       group: navigation
       title: Pull-to-refresh
-      summary: On for every page by default. Turn it off where it gets in the way.
+      summary: On by default but can be conditionally disabled.
       docs: https://rubynative.com/docs/navbar#pull-to-refresh
       navbar: Pull-to-refresh
       body: Pull down on this page to reload it.
-      body_off: It's off right now, so pulling only bounces.
+      body_off: Disabled, pulling down only bounces.
       loaded_at: Loaded at %{time}
-      turn_off: Turn it off
-      turn_on: Turn it back on
+      turn_off: Disable pull-to-refresh
+      turn_on: Re-enable pull-to-refresh
       code: |
         <%= native_navbar_tag "Map", pull_to_refresh: false %>
 
@@ -114,7 +114,7 @@ en:
       title: External links
       summary: Links to other sites open in an in-app browser.
       navbar: External links
-      body: Links to your own domain stay in the app. Anything else opens in an in-app browser your users can close to get right back here.
+      body: Links to your own domain stay in the app. Anything else opens in an in-app browser with full navigation and UI.
       link: Open rubynative.com
       code: |
         <%= link_to "Ruby Native", "https://rubynative.com", target: "_blank" %>
@@ -146,7 +146,7 @@ en:
     haptics:
       group: feedback
       title: Haptics
-      summary: Taps you can feel on buttons, links, and form submissions.
+      summary: Vibrate the device.
       docs: https://rubynative.com/docs/haptics#feedback-types
       navbar: Haptics
       body: Tap each one and feel the difference.
@@ -157,17 +157,18 @@ en:
         impact: Impact
         selection: Selection
       code: |
-        <%= button_to "Save", record, data: native_haptic_data(:success) %>
+        <%= button_to "Save", record,
+            data: native_haptic_data(:success) %>
 
         <script>RubyNative.haptic("success")</script>
 
     review:
       group: feedback
       title: App Store reviews
-      summary: Ask for a rating at a happy moment. The system decides when to show it.
+      summary: Ask for an app store rating.
       docs: https://rubynative.com/docs/review
       navbar: Reviews
-      body: Apple and Google limit how often the prompt appears, so tapping this may do nothing at all. That's expected.
+      body: Apple and Google limit how often the prompt appears, so tapping this may do nothing at all.
       button: Ask for a review
       code: |
         <%= native_review_tag %>
@@ -180,14 +181,14 @@ en:
       summary: Counts on a tab and on the app icon.
       docs: https://rubynative.com/docs/badges#javascript-api
       navbar: Badges
-      body: Put a count, a dot, or a letter on a tab, or a count on the app icon. The next page you visit puts the tab's own badge back.
-      tab: Set the tab badge to 9
-      dot: Show a dot on Features
-      letter: Show the letter N on the tab
+      body: Add badges to tabs or the icon on the home screen.
+      tab: Set the Library tab badge to 9
+      dot: Show a dot on the Features tab
+      letter: Show the letter N on the Library tab
       home: Set the app icon badge to 3
       home_toast: Check your home screen
       home_note: iOS asks for notification permission before it shows an app icon badge.
-      clear: Clear both
+      clear: Clear all
       code: |
         <%= native_badge_tag(home: @unread_count, tabs: { inbox: @unread_count, features: true }) %>
 
@@ -196,7 +197,7 @@ en:
     menus:
       group: controls
       title: Anchored menus
-      summary: A native menu that pops out of any element on the page.
+      summary: A native menu that pops out of an element on the page.
       docs: https://rubynative.com/docs/menus
       navbar: Anchored menus
       body: Tap the pill to open a menu anchored to it.
@@ -217,21 +218,23 @@ en:
 
     fab:
       group: controls
-      title: Floating action button
+      title: Floating action button (FAB)
       summary: One primary action that floats above the content.
       docs: https://rubynative.com/docs/fab#color
       navbar: Floating action button
       body_html: "See the button in the corner? Tap it to show a toast. <code>color: :tint</code> keeps it in sync with the app's accent color."
       button: Show a toast
-      toast: Floating button tapped
+      toast: FAB tapped
       code: |
-        <%= native_fab_tag icons: { ios: "plus", android: "add" },
-              href: new_post_path, color: :tint %>
+        <%= native_fab_tag icons: {
+          ios: "plus",
+          android: "add"
+        }, href: new_post_path, color: :tint %>
 
     share:
       group: controls
       title: Share sheet
-      summary: The system share sheet, from the navbar, a menu, or your own button.
+      summary: The system share sheet, from the navbar or HTML.
       docs: https://rubynative.com/docs/navbar#share-buttons
       navbar: Share
       body: Tap the share button in the navbar, or the one below, to share this page.
@@ -247,10 +250,10 @@ en:
     forms:
       group: forms
       title: Forms
-      summary: A native Save button, and back skips the form after you submit.
+      summary: Modally presented forms with native submit buttons.
       docs: https://rubynative.com/docs/forms
       navbar: New note
-      body: Write something and tap Save in the navbar. On the next page, back skips this form and goes straight to the features list.
+      body: Write something and tap Save in the navbar.
       placeholder: Write anything
       save: Save
       code: |
@@ -270,7 +273,7 @@ en:
     keyboard:
       group: forms
       title: Keyboard toolbar
-      summary: Hide the iOS previous, next, and Done bar above the keyboard.
+      summary: Hide the bar above the virtual keyboard on iOS.
       docs: https://rubynative.com/docs/keyboard
       navbar: Keyboard toolbar
       body_showing: Tap a field. The toolbar is showing on this page. iOS only; Android has no such bar.
@@ -285,10 +288,10 @@ en:
     scanner:
       group: forms
       title: Barcode scanner
-      summary: Scan a barcode or QR code straight into a field.
+      summary: Scan a barcode or QR code into a form field.
       docs: https://rubynative.com/docs/barcode-scanner
       navbar: Barcode scanner
-      body: Point the camera at any barcode or QR code. The value lands in the field.
+      body: Click Scan then point the camera at a barcode or QR code, the value appears in the form field.
       placeholder: Scanned value
       button: Scan
       code: |
@@ -301,19 +304,21 @@ en:
       summary: File inputs open the native camera and photo picker.
       docs: https://rubynative.com/docs/permissions#when-you-need-them
       navbar: Photo uploads
-      body: A plain file input. In the app it offers the camera and photo library. Nothing is uploaded here.
+      body: A plain HTML file input that triggers a native camera and photo library integration.
       code: |
         <%= form.file_field :cover, accept: "image/*" %>
 
     device:
       group: device
       title: Device info
-      summary: Know when you're in the app, on which platform and version.
+      summary: Details about the currently running Ruby Native app.
       docs: https://rubynative.com/docs/setup#read-app-and-device-details
       navbar: Device info
       heading: This device
       code: |
         <% if native_app? %>
-          <%= native_platform %> <%= native_os_version %>
-          Version <%= native_app_version %> (<%= native_app_build %>)
+          <%= native_platform %>
+          <%= native_os_version %>
+          <%= native_app_version %>
+          <%= native_app_build %>
         <% end %>
