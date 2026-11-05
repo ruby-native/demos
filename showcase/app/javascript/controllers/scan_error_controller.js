@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 // The bridge dispatches ruby-native:scan for every scan, so a failed one can say why instead of doing nothing.
 export default class extends Controller {
   static values = {
-    unsupported: { type: String, default: "Scanning isn't available in this build. Search by title instead." },
+    unsupported: { type: String, default: "Scanning isn't available on this device." },
     denied: { type: String, default: "Camera access is off for Shelf. Turn it on in Settings, or search by title." }
   }
 
