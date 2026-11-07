@@ -25,6 +25,7 @@ Rails.application.routes.draw do
       get "forms/new", action: :show, defaults: { id: "forms" }, as: :new_form
       post "forms", action: :submit_form, as: :submit_form
       get "forms/saved", action: :submitted_form, as: :submitted_form
+      post "push-notifications", action: :send_notification, as: :send_notification
     end
   end
 

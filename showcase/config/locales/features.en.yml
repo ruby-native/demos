@@ -24,10 +24,6 @@ en:
           title: In-app purchases
           summary: Subscriptions and one-time purchases through the App Store and Google Play.
           url: https://rubynative.com/docs/in-app-purchases
-        push_notifications:
-          title: Push notifications
-          summary: Register devices and send notifications from Rails.
-          url: https://rubynative.com/docs/push-notifications
 
     intro:
       web_note: This is a native feature. Open this page in the Ruby Native app to try it.
@@ -193,6 +189,35 @@ en:
         <%= native_badge_tag(home: @unread_count, tabs: { inbox: @unread_count, features: true }) %>
 
         <script>RubyNative.setBadge({ tab: "N" })</script>
+
+    push_notifications:
+      group: feedback
+      title: Push notifications
+      summary: Register the device and send notifications from Rails.
+      docs: https://rubynative.com/docs/push-notifications
+      navbar: Push notifications
+      body: Opening this page asks for permission and registers this device with Shelf. Send yourself a reading reminder, then tap it to jump to the book you're reading.
+      android_note: Push in the demo app is iPhone only for now.
+      now: Send a notification
+      later: Send in 10 seconds
+      later_note: Lock your phone or switch apps after tapping to see it arrive on the Lock Screen.
+      sent: Notification sent
+      scheduled: Sending in 10 seconds
+      no_device: Allow notifications for Ruby Native first, then try again.
+      reminder_title: Keep reading
+      reminder_body: You're on page %{page} of %{title}.
+      reminder_body_unstarted: Pick up %{title} where you left off.
+      fallback_title: Time to read
+      fallback_body: Find your next book on the Discover tab.
+      code: |
+        <%= native_push_tag %>
+
+        notification = ApplicationPushNotification.new(
+          title: "Keep reading",
+          body: "You're on page 142.",
+          data: { path: book_path(book) }
+        )
+        notification.deliver_later_to(user.push_devices)
 
     menus:
       group: controls

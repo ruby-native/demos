@@ -25,6 +25,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Use the database-backed adapter for Active Job
 gem "solid_queue"
+gem "action_push_native"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false

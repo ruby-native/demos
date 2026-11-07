@@ -1,0 +1,18 @@
+<% content_for :title, @feature.title %>
+
+<%= native_navbar_tag feature_t("navbar") %>
+<%= native_push_tag %>
+
+<%= render "features/intro", feature: @feature %>
+
+<%= render layout: "features/demo" do %>
+  <p class="text-[0.9375rem] text-stone-600"><%= feature_t("body") %></p>
+  <% if native_platform == "android" %>
+    <p class="text-[0.875rem] text-stone-500"><%= feature_t("android_note") %></p>
+  <% end %>
+  <%= button_to feature_t("now"), send_notification_features_path, class: feature_button_class(:primary) %>
+  <%= button_to feature_t("later"), send_notification_features_path, params: { delay: 10 }, class: feature_button_class %>
+  <p class="text-[0.875rem] text-stone-500"><%= feature_t("later_note") %></p>
+<% end %>
+
+<%= render "features/code", feature: @feature %>
