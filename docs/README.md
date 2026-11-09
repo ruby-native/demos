@@ -128,3 +128,48 @@ Each CI instance gets its own database via `DATABASE_URL` so concurrent suites n
 | iOS, Normal | 3004 | `sqlite3:storage/ci_ios_normal.sqlite3` |
 | iOS, Advanced | 3014 | `sqlite3:storage/ci_ios_advanced.sqlite3` |
 | Android, Normal | 3024 | `sqlite3:storage/ci_android.sqlite3` |
+
+## Running a Testing page by hand
+
+To poke at a `/testing` page on a simulator or emulator outside `bin/ci`, boot an Advanced instance with the Testing link visible. From the umbrella, the `docs-advanced-testing` entry in `.claude/launch.json` does this, or:
+
+```bash
+RUBY_NATIVE_MODE=advanced RUBY_NATIVE_TEST_SUPPORT=1 bin/dev
+```
+
+Then point a local shell build at port 3004. Both commands run from `native/`, and both build whatever branch that checkout is on.
+
+**iOS Simulator.** Build the `App` scheme with the URL passed in, then install and launch:
+
+```bash
+xcodebuild build -workspace app/ios/RubyNative.xcworkspace -scheme App -configuration Debug \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath app/ios/DerivedData/docs-testing \
+  RUBY_NATIVE_URL='http://localhost:3004' CODE_SIGNING_ALLOWED=NO
+xcrun simctl install booted app/ios/DerivedData/docs-testing/Build/Products/Debug-iphonesimulator/RubyNative.app
+xcrun simctl launch booted app.rubynative.preview
+```
+
+**Android emulator.** Reverse the port so `localhost` on the emulator reaches the Mac, then install the `app` flavor. The `docsUrl` and `docsApplicationId` properties win over `app/build.local.properties`, so a local file pointed at another app doesn't leak in, and the separate application ID keeps it from replacing anything else installed:
+
+```bash
+adb reverse tcp:3004 tcp:3004
+cd packages/android/RubyNative && \
+  JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ./gradlew :app:installAppDebug \
+  -PrubyNative.docsUrl=http://localhost:3004 -PrubyNative.docsApplicationId=com.rubynative.docstesting
+adb shell monkey -p com.rubynative.docstesting -c android.intent.category.LAUNCHER 1
+```
+
+Sign in as `joe@masilotti.com` / `password123`, then Profile, then Testing.
+
+## Modal flows (`/testing/modal`)
+
+A three-step "add player" flow for checking how Advanced Mode presents multi-step modals. Step 1 is reached by a link, step 2 by a GET form submit, and step 3 by a POST redirect. Step 3 has three finish buttons: `recede_or_redirect_to`, `refresh_or_redirect_to`, and a plain `redirect_to` back to the flows page. All three go back to `/testing/modal`.
+
+The flows page has four entries:
+
+- **Marked link:** carries `data-native-presentation="modal"`, and the steps reached by a form render `native_presentation_tag :modal`. The whole flow stays in one modal. Needs a shell build with declared modals (the `secure-session` branch, until it merges).
+- **`/new` rule:** only step 1 ends in `/new`, so only step 1 matches the bundled modal rule. Steps 2 and 3 close the modal and push on the main stack.
+- **Plain link:** the control. Every step pushes.
+- **Every step ends in `/new`:** every step matches the bundled rule, so the whole flow stays in one modal. This stands in for every page declaring itself modal.
+
+Nothing here is covered by a UI test yet.

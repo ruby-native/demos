@@ -1,0 +1,20 @@
+<% content_for :title, "Player details" %>
+
+<%= native_presentation_tag :modal if declared? %>
+<%= native_navbar_tag("Player details") %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Player details</h1>
+
+<p id="modal-step">Step 3 of 3, reached by a POST redirect (or a link from step 2).</p>
+
+<%= form_with url: modal_flow_create_path do |form| %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, value: @name %>
+  </div>
+
+  <p>Each button finishes the flow a different way. All three should close the sheet.</p>
+  <%= form.button "Finish with recede_or_redirect_to", name: :finish, value: :recede, id: "modal-finish-recede" %>
+  <%= form.button "Finish with refresh_or_redirect_to", name: :finish, value: :refresh, id: "modal-finish-refresh" %>
+  <%= form.button "Finish with redirect_to", name: :finish, value: :redirect, id: "modal-finish-redirect" %>
+<% end %>

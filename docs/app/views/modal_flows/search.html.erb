@@ -1,0 +1,16 @@
+<% content_for :title, "Choose player" %>
+
+<%= native_presentation_tag :modal if declared? %>
+<%= native_navbar_tag("Choose player") %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Choose player</h1>
+
+<p id="modal-step">Step 2 of 3, reached by a GET form submit.</p>
+
+<ul>
+  <% @players.each do |name| %>
+    <li><%= link_to name, details_path(name: name, **flow_params), data: { native_presentation: ("modal" if declared?) } %></li>
+  <% end %>
+</ul>
+
+<%= button_to "Create a new player named “#{@query.presence || "Unnamed"}”", modal_flow_start_path, params: { name: @query, **flow_params }, id: "modal-start-new" %>

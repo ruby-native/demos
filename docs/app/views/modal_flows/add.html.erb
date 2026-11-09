@@ -1,0 +1,16 @@
+<% content_for :title, "Add player" %>
+
+<%= native_navbar_tag("Add player") %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Add player</h1>
+
+<p id="modal-step">Step 1 of 3, reached by a link.</p>
+
+<%= form_with url: search_path, method: :get do |form| %>
+  <div class="field">
+    <%= form.label :q, "Search players" %>
+    <%= form.search_field :q, id: "modal-search-field" %>
+  </div>
+  <%= hidden_field_tag :declared, 1 if declared? %>
+  <%= form.submit "Search", id: "modal-search-submit" %>
+<% end %>

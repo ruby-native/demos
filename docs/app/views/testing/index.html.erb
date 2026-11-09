@@ -22,6 +22,8 @@
 
 <p><a id="keyboard-link" href="<%= testing_keyboard_path %>">Keyboard insets</a></p>
 
+<p><a id="modal-flows-link" href="<%= modal_flows_path %>">Modal flows</a></p>
+
 <% if ENV["RUBY_NATIVE_TEST_SUPPORT"] %>
   <%= button_to "Español", testing_locale_path(locale: :es), id: "locale-es" %>
   <%= button_to "English", testing_locale_path(locale: :en), id: "locale-en" %>

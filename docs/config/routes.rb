@@ -10,6 +10,20 @@ Rails.application.routes.draw do
   # A fixed full-viewport chat shell, on its own page so its `position:
   # fixed` composer can never overlap another test's content.
   get "testing/keyboard", to: "testing#keyboard", as: :testing_keyboard
+  # Multi-step modal flows. Only `/new` paths match the bundled modal rule.
+  scope "testing/modal", controller: :modal_flows do
+    get "/", action: :index, as: :modal_flows
+    get "players/add", action: :add, as: :modal_flow_add
+    get "players/new", action: :add, as: :modal_flow_new
+    get "players/search", action: :search, as: :modal_flow_search
+    post "players/start", action: :start_new_player, as: :modal_flow_start
+    get "players/details", action: :details, as: :modal_flow_details
+    post "players", action: :create, as: :modal_flow_create
+    # Every step ends in /new, standing in for each page declaring itself modal.
+    get "chain/players/new", action: :add, as: :modal_chain_add
+    get "chain/players/search/new", action: :search, as: :modal_chain_search
+    get "chain/players/details/new", action: :details, as: :modal_chain_details
+  end
   # Switches the session between the two seeded accounts without a full-page
   # navigation, which is what lets the UI suites change `identity` while `tabs`
   # never moves. Drawn only on test-support servers (bin/ci) — it would be an
