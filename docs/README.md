@@ -167,7 +167,7 @@ A three-step "add player" flow for checking how Advanced Mode presents multi-ste
 
 The flows page has four entries:
 
-- **Marked link:** carries `data-native-presentation="modal"`, and the steps reached by a form render `native_presentation_tag :modal`. The whole flow stays in one modal. Needs a shell build with declared modals (the `secure-session` branch, until it merges).
+- **Marked link:** carries `data-native-presentation="modal"`, and the steps reached by a form render `native_presentation_tag :modal`. The whole flow stays in one modal. Needs a 0.21.0 build or later.
 - **`/new` rule:** only step 1 ends in `/new`, so only step 1 matches the bundled modal rule. Steps 2 and 3 close the modal and push on the main stack.
 - **Plain link:** the control. Every step pushes.
 - **Every step ends in `/new`:** every step matches the bundled rule, so the whole flow stays in one modal. This stands in for every page declaring itself modal.
