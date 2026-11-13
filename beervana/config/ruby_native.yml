@@ -38,5 +38,8 @@ screenshots:
     - /passport
     - /profile
 
+ios:
+  bundle_id: app.beervana.rubynative
+
 ruby_native:
   app_id: app_d4zsssgz
