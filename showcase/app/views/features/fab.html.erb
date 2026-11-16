@@ -1,7 +1,7 @@
 <% content_for :title, @feature.title %>
 
 <%= native_navbar_tag feature_t("navbar") %>
-<%= native_fab_tag icons: { ios: "plus", android: "add" }, click: "#fab-action", color: :tint %>
+<%= native_fab_tag icons: { ios: "plus", android: "add" }, title: feature_t("fab_title"), click: "#fab-action", color: :tint %>
 
 <%= render "features/intro", feature: @feature %>
 

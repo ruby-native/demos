@@ -245,16 +245,17 @@ en:
       group: controls
       title: Floating action button (FAB)
       summary: One primary action that floats above the content.
-      docs: https://rubynative.com/docs/fab#color
+      docs: https://rubynative.com/docs/fab#text
       navbar: Floating action button
-      body_html: "See the button in the corner? Tap it to show a toast. <code>color: :tint</code> keeps it in sync with the app's accent color."
+      fab_title: New post
+      body_html: "See the button in the corner? Tap it to show a toast. <code>title:</code> adds text next to the icon, and <code>color: :tint</code> keeps it in sync with the app's accent color."
       button: Show a toast
       toast: FAB tapped
       code: |
         <%= native_fab_tag icons: {
           ios: "plus",
           android: "add"
-        }, href: new_post_path, color: :tint %>
+        }, title: "New post", href: new_post_path, color: :tint %>
 
     share:
       group: controls
