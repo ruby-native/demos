@@ -1,4 +1,6 @@
 RubyNative.configure do |c|
+  c.iap_enabled = true
+
   # Hardcoded fallback is intentional: this is the public Beervana demo, the
   # screenshot user (demo@beervana.test) is sandboxed (only stamps and
   # bookmarks; no admin or payment access), and the screenshots themselves
