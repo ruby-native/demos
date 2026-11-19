@@ -1,0 +1,7 @@
+<% content_for :title, "Untitled" %>
+
+<%= native_navbar_tag("", logo: false) %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Untitled</h1>
+
+<p>Emits <code>native_navbar_tag("", logo: false)</code>. Expected: a back button, no title, no logo. The page <code>&lt;title&gt;</code> is "Untitled" and must not show.</p>

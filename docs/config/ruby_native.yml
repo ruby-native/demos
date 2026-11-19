@@ -20,8 +20,22 @@ appearance:
       background_color: "#34364B"
       foreground_color: "#FFFFFF"
 <% end %>
+<% if ENV["RUBY_NATIVE_NAVBAR_LOGO"] %>
+  navbar:
+    logo: /icon.png
+<% end %>
 
 tabs:
+<% if ENV["RUBY_NATIVE_NAVBAR_LOGO"] %>
+  - title: Overview
+    path: /testing/navbar_logo
+    icons:
+      ios: house
+      android: home
+  - title: Account
+    path: /testing/navbar_logo/account
+    icon: person
+<% else %>
   - title: Today
     key: today
     path: /today
@@ -42,6 +56,7 @@ tabs:
       ios: checkmark.circle
       android: check_circle
     eager: true
+<% end %>
   - title: Profile
     key: profile
     path: /profile

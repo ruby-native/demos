@@ -24,6 +24,14 @@ Rails.application.routes.draw do
     get "chain/players/search/new", action: :search, as: :modal_chain_search
     get "chain/players/details/new", action: :details, as: :modal_chain_details
   end
+  scope "testing/navbar_logo", controller: :navbar_logos do
+    get "/", action: :overview, as: :navbar_logo_overview
+    get "account", action: :account, as: :navbar_logo_account
+    get "fees", action: :fees, as: :navbar_logo_fees
+    get "untitled", action: :untitled, as: :navbar_logo_untitled
+    get "default", action: :default, as: :navbar_logo_default
+    get "page_title", action: :page_title, as: :navbar_logo_page_title
+  end
   # Switches the session between the two seeded accounts without a full-page
   # navigation, which is what lets the UI suites change `identity` while `tabs`
   # never moves. Drawn only on test-support servers (bin/ci) — it would be an

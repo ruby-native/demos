@@ -1,0 +1,10 @@
+<% content_for :title, "Default #{@depth}" %>
+
+<%= native_navbar_tag("Default #{@depth}") %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Default <%= @depth %></h1>
+
+<p>Emits <code>native_navbar_tag("Default <%= @depth %>")</code> with no <code>logo:</code>. Expected: a back button and the logo, which stays still while the page pushes and pops.</p>
+
+<p><%= link_to "Push another (depth #{@depth + 1})", navbar_logo_default_path(depth: @depth + 1), id: "navbar-logo-default-next" %></p>
+<p><%= link_to "Fees (marked link)", navbar_logo_fees_path, id: "navbar-logo-fees", data: { native_navbar_logo: false } %></p>

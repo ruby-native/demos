@@ -1,0 +1,9 @@
+<% content_for :title, "Fees" %>
+
+<%= native_navbar_tag("Fees", logo: false) %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Fees</h1>
+
+<p>Emits <code>native_navbar_tag("Fees", logo: false)</code>. Expected: a back button and the title "Fees", no logo.</p>
+
+<p><%= link_to "Untitled (logo: false, empty title)", navbar_logo_untitled_path, id: "navbar-logo-untitled" %></p>

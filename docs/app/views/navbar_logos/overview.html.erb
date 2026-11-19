@@ -1,0 +1,24 @@
+<% content_for :title, "Overview" %>
+
+<%= native_navbar_tag("", logo: true) %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Overview</h1>
+
+<p>Emits <code>native_navbar_tag("", logo: true)</code>. Expected: the logo, no title.</p>
+
+<h2>Push transitions</h2>
+
+<p><%= link_to "Default (keeps the logo)", navbar_logo_default_path, id: "navbar-logo-default" %><br>
+The logo stays still while the screen slides in.</p>
+
+<p><%= link_to "Fees (marked link)", navbar_logo_fees_path, id: "navbar-logo-fees-marked", data: { native_navbar_logo: false } %><br>
+The link says the next screen hides the logo, so it fades out during the push.</p>
+
+<p><%= link_to "Fees (unmarked link)", navbar_logo_fees_path, id: "navbar-logo-fees" %><br>
+Nothing says so ahead of time: the logo stays through the push, then hides when the page reports.</p>
+
+<h2>Titles</h2>
+
+<p><%= link_to "Untitled (logo: false, empty title)", navbar_logo_untitled_path, id: "navbar-logo-untitled", data: { native_navbar_logo: false } %></p>
+<p><%= link_to "Account (logo: false, title)", navbar_logo_account_path, id: "navbar-logo-account", data: { native_navbar_logo: false } %></p>
+<p><%= link_to "Page title (logo: false, no title argument)", navbar_logo_page_title_path, id: "navbar-logo-page-title", data: { native_navbar_logo: false } %></p>

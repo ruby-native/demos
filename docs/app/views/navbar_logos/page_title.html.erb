@@ -1,0 +1,7 @@
+<% content_for :title, "From the title tag" %>
+
+<%= native_navbar_tag(logo: false) %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Page title</h1>
+
+<p>Emits <code>native_navbar_tag(logo: false)</code> with no title argument. Expected: a back button and "From the title tag", which comes from the page's <code>&lt;title&gt;</code>.</p>

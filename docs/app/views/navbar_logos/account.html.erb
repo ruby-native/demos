@@ -1,0 +1,9 @@
+<% content_for :title, "Account" %>
+
+<%= native_navbar_tag("Account", logo: false) %>
+
+<h1 class="<%= "native-hidden" if native_app? %>">Account</h1>
+
+<p>Emits <code>native_navbar_tag("Account", logo: false)</code>. Expected: the title "Account", no logo.</p>
+
+<p>Also the second tab's root, so it covers a tab root opting out as well as a pushed page.</p>
