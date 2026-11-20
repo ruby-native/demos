@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   resources :orders, only: [:index, :show, :create]
   resource :rewards, only: [:show]
+  resource :pro, only: [:show]
   resource :account, only: [:show, :edit, :update]
   resource :session, only: [:new, :create, :destroy]
   resource :guest_session, only: [:create]

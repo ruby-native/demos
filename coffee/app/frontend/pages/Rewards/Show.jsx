@@ -39,6 +39,14 @@ export default function Show({ points, next_reward_at, progress, activities, rew
           </Link>
         </div>
 
+        <Link
+          href="/pro"
+          className="block mt-4 p-4 rounded-2xl bg-white dark:bg-coffee-800 shadow-sm no-underline"
+        >
+          <p className="text-xs font-semibold text-coffee-500 dark:text-coffee-400 uppercase tracking-wide">Daily Grind Pro</p>
+          <p className="text-sm font-medium text-coffee-800 dark:text-coffee-100 mt-1">Earn double points on every order &rarr;</p>
+        </Link>
+
         {/* Featured promo */}
         {featured_item && (
           <Link

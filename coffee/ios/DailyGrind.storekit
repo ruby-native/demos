@@ -1,0 +1,66 @@
+{
+  "identifier" : "4C1A2F0E-6B1D-4E7A-9C55-2D8F0B7A1E01",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "6760000001",
+      "localizations" : [
+        {
+          "description" : "Daily Grind Pro, forever.",
+          "displayName" : "Daily Grind Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "dailygrind.pro.lifetime",
+      "referenceName" : "Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21000001",
+      "localizations" : [
+
+      ],
+      "name" : "Daily Grind Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "2.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6760000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Daily Grind Pro, billed monthly.",
+              "displayName" : "Daily Grind Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "dailygrind.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
