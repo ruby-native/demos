@@ -9,7 +9,8 @@ module InertiaSharedData
         user_signed_in: user_signed_in?,
         native_identity: helpers.native_identity_token(current_user&.id),
         cart_count: user_signed_in? ? current_cart.order_items.count : 0,
-        title: @page_title
+        title: @page_title,
+        test_support: ENV["RUBY_NATIVE_TEST_SUPPORT"].present?
       }
     end
   end
