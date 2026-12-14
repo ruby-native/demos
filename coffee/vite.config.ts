@@ -20,6 +20,6 @@ export default defineConfig({
       "~": resolve(__dirname, "app/frontend"),
       ...localGemAliases,
     },
-    dedupe: ["react", "react-dom"],
+    dedupe: ["react", "react-dom", "@inertiajs/react"],
   },
 })

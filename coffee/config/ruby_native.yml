@@ -1,3 +1,6 @@
+app:
+  mode: <%= ENV.fetch("RUBY_NATIVE_MODE", "normal") %>
+
 auth:
   oauth_paths:
     - /auth/google_oauth2
