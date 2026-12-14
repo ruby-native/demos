@@ -1,3 +1,6 @@
+app:
+  mode: <%= ENV.fetch("RUBY_NATIVE_MODE", "normal") %>
+
 appearance:
   tint_color: "#4F46E5"
   background_color:

@@ -5,8 +5,8 @@ Five Rails apps demonstrating the `ruby_native` gem across different frontend fr
 | Demo | Directory | Concept | Framework | Mode | Port |
 |---|---|---|---|---|---|
 | [Beervana](https://apps.apple.com/us/app/beervana-pdx-brewery-passport/id6760509246) | `beervana/` | Brewery passport | Hotwire | Advanced | 3001 |
-| Daily Grind | `coffee/` | Coffee ordering | React + Inertia | Normal | 3002 |
-| Habits | `habits/` | Habit tracker | Vue + Inertia | Normal | 3003 |
+| Daily Grind | `coffee/` | Coffee ordering | React + Inertia | Normal (or Advanced) | 3002 |
+| Habits | `habits/` | Habit tracker | Vue + Inertia | Normal (or Advanced) | 3003 |
 | Docs demo | `docs/` | Todo app | Hotwire | Normal (or Advanced) | 3004 |
 | Shelf | `showcase/` | Book library | Hotwire | Advanced | 3005 |
 

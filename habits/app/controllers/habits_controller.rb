@@ -16,6 +16,14 @@ class HabitsController < ApplicationController
     }
   end
 
+  def show
+    habit = current_user.habits.find(params[:id])
+    @page_title = habit.name
+    render inertia: "Habits/Show", props: {
+      habit: habit.as_json(only: %i[id name description color]).merge(completions_this_week: habit.completions_this_week)
+    }
+  end
+
   def new
     @page_title = "New habit"
     render inertia: "Habits/New", props: {
@@ -50,7 +58,7 @@ class HabitsController < ApplicationController
     habit = current_user.habits.find(params[:id])
 
     if habit.update(habit_params)
-      redirect_to habits_path, notice: "Habit updated."
+      redirect_to habit_path(habit), notice: "Habit updated."
     else
       @page_title = "Edit habit"
       render inertia: "Habits/Edit", props: {

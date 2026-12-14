@@ -25,7 +25,7 @@ defineProps({
     <Link
       v-for="habit in habits"
       :key="habit.id"
-      :href="`/habits/${habit.id}/edit`"
+      :href="`/habits/${habit.id}`"
       class="flex items-center gap-3 px-4 py-3 bg-white hover:bg-gray-50 transition-colors"
     >
       <div

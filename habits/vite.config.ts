@@ -20,6 +20,6 @@ export default defineConfig({
       "~": resolve(__dirname, "app/frontend"),
       ...localGemAliases,
     },
-    dedupe: ["vue"],
+    dedupe: ["vue", "@inertiajs/vue3"],
   },
 })
