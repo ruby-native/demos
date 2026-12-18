@@ -4,10 +4,10 @@
 
 <h1 class="<%= "native-hidden" if native_app? %>">Edit season</h1>
 
-<p id="modal-step">One-page modal by the bundled /edit rule. Saving should close it and show "Season saved" on Modal flows, after one reload. Receding should close it and leave Modal flows on screen.</p>
+<p id="modal-step">One-page modal by the bundled /edit rule. Saving should close it and show "Season saved" on Modal flows, after one reload. Resuming should close it and leave Modal flows on screen.</p>
 
 <%= form_with url: modal_flow_season_path, method: :patch do |form| %>
   <%= form.button "Save with refresh_or_redirect_to", name: :finish, value: :refresh, id: "modal-season-refresh" %>
   <%= form.button "Save with redirect_to", name: :finish, value: :redirect, id: "modal-season-redirect" %>
-  <%= form.button "Save with recede_or_redirect_to", name: :finish, value: :recede, id: "modal-season-recede" %>
+  <%= form.button "Save with resume_or_redirect_to", name: :finish, value: :resume, id: "modal-season-resume" %>
 <% end %>

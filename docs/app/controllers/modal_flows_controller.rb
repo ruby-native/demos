@@ -43,10 +43,10 @@ class ModalFlowsController < ApplicationController
   end
 
   # Sets the flash itself: in the app, refresh_or_redirect_to's notice: only rides the historical location's query string.
-  # Recede leaves the page underneath as it was, so a flash would surface on some later page instead.
+  # Resume leaves the page underneath as it was, so a flash would surface on some later page instead.
   def update_season
     case params[:finish]
-    when "recede" then recede_or_redirect_to modal_flows_path
+    when "resume" then resume_or_redirect_to modal_flows_path
     when "refresh"
       flash[:notice] = "Season saved"
       refresh_or_redirect_to modal_flows_path
