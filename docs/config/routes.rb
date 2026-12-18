@@ -19,6 +19,8 @@ Rails.application.routes.draw do
     post "players/start", action: :start_new_player, as: :modal_flow_start
     get "players/details", action: :details, as: :modal_flow_details
     post "players", action: :create, as: :modal_flow_create
+    get "season/edit", action: :edit_season, as: :modal_flow_season_edit
+    patch "season", action: :update_season, as: :modal_flow_season
     # Every step ends in /new, standing in for each page declaring itself modal.
     get "chain/players/new", action: :add, as: :modal_chain_add
     get "chain/players/search/new", action: :search, as: :modal_chain_search

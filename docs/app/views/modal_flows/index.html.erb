@@ -6,6 +6,10 @@
 
 <p>Each entry starts a three-step "add player" flow. Only step 1 is reached by a link. Step 2 arrives by a GET form submit and step 3 by a POST redirect. The goal: every step stays in one sheet until the flow finishes.</p>
 
+<p id="modal-flows-notice"><%= notice %></p>
+<p id="modal-flows-load" data-load="<%= @load %>">Load <%= @load %></p>
+
+<p><%= link_to "Edit season (one-page /edit modal)", modal_flow_season_edit_path, id: "modal-season-edit-link" %></p>
 <p><%= link_to "Add player (marked link)", modal_flow_add_path(declared: 1), id: "modal-marked-link", data: { native_presentation: "modal" } %></p>
 <p><%= link_to "Add player (/new rule)", modal_flow_new_path, id: "modal-new-rule-link" %></p>
 <p><%= link_to "Add player (plain link)", modal_flow_add_path, id: "modal-plain-link" %></p>

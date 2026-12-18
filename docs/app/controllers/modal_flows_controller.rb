@@ -6,7 +6,11 @@ class ModalFlowsController < ApplicationController
 
   PLAYERS = [ "Alex Morgan", "Lucy Bronze", "Leah Williamson", "Sam Kerr", "Mary Earps", "Lauren James" ].freeze
 
+  # Counts index renders, so a test can tell one reload from two.
+  INDEX_LOADS = Concurrent::AtomicFixnum.new
+
   def index
+    @load = INDEX_LOADS.increment
   end
 
   def add
@@ -31,6 +35,20 @@ class ModalFlowsController < ApplicationController
     when "recede" then recede_or_redirect_to modal_flows_path, notice: notice
     when "refresh" then refresh_or_redirect_to modal_flows_path, notice: notice
     else redirect_to modal_flows_path, notice: notice
+    end
+  end
+
+  # A one-page modal form shaped like a settings edit: open over a pushed page, save, land back on it.
+  def edit_season
+  end
+
+  # Sets the flash itself: in the app, refresh_or_redirect_to's notice: only rides the historical location's query string.
+  def update_season
+    flash[:notice] = "Season saved"
+    if params[:finish] == "refresh"
+      refresh_or_redirect_to modal_flows_path
+    else
+      redirect_to modal_flows_path
     end
   end
 
