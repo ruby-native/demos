@@ -1,0 +1,21 @@
+<% content_for :title, "Settings" %>
+<h1 class="mt-6 text-2xl font-bold">Settings</h1>
+<p class="mt-1 text-sm text-stone-500">Pick the frontend stack. Takes effect on the next full page load: relaunch the app, no server restart.</p>
+
+<%= form_with url: settings_path, method: :patch do |form| %>
+  <div class="mt-4 space-y-2">
+    <% AppSetting::STACKS.each do |stack| %>
+      <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-stone-900 shadow-sm cursor-pointer">
+        <%= radio_button_tag :stack, stack, stack == @setting.stack %>
+        <span class="font-medium"><%= stack.humanize %></span>
+      </label>
+    <% end %>
+    <% AppSetting::FUTURE_STACKS.each do |stack| %>
+      <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-stone-900 shadow-sm opacity-50">
+        <input type="radio" disabled>
+        <span class="font-medium"><%= stack.humanize %> (future)</span>
+      </label>
+    <% end %>
+  </div>
+  <%= form.submit "Switch", class: "mt-4 w-full rounded-xl bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 font-semibold py-3 cursor-pointer" %>
+<% end %>

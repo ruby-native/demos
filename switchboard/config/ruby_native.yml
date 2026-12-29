@@ -1,0 +1,22 @@
+appearance:
+  tint_color: "#1C1917"
+  background_color:
+    light: "#FAFAF9"
+    dark: "#0C0A09"
+
+tabs:
+  - title: Tasks
+    path: /tasks
+    icons:
+      ios: checklist
+      android: checklist
+  - title: Archive
+    path: /archive
+    icons:
+      ios: archivebox
+      android: inventory_2
+  - title: Settings
+    path: /settings
+    icons:
+      ios: gearshape
+      android: settings

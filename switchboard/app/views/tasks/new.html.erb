@@ -1,0 +1,8 @@
+<% content_for :title, "New task" %>
+<h1 class="mt-6 text-2xl font-bold">New task</h1>
+<%= render "form", task: @task %>
+<%# Navigator test affordances (Turbo stack only): a sheet over this sheet, and a plain link back to the index under it. %>
+<p class="mt-6 flex gap-4 text-sm">
+  <%= link_to "Another sheet", new_task_path(nested: 1), class: "underline", data: { native_presentation: "modal" } %>
+  <%= link_to "Back to all tasks", tasks_path, class: "underline" %>
+</p>

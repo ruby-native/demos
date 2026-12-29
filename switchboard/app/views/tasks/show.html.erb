@@ -1,0 +1,11 @@
+<% content_for :title, @task.title %>
+<h1 class="mt-6 text-2xl font-bold"><%= @task.title %></h1>
+<p class="mt-2 text-stone-600 dark:text-stone-400"><%= @task.notes.presence || "No notes." %></p>
+
+<div class="mt-6 flex gap-3">
+  <%= button_to @task.completed ? "Reopen" : "Complete", complete_task_path(@task), method: :patch,
+        class: "rounded-xl bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 font-semibold px-5 py-3 cursor-pointer" %>
+  <%= link_to "Edit", edit_task_path(@task), class: "rounded-xl border border-stone-300 dark:border-stone-700 font-semibold px-5 py-3 no-underline", data: { native_context: "modal" } %>
+  <%= button_to "Delete", task_path(@task), method: :delete,
+        class: "rounded-xl border border-red-300 text-red-700 dark:text-red-400 font-semibold px-5 py-3 cursor-pointer" %>
+</div>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%# Inertia stacks: Head owns the title. A layout <title> would sit
+        first in tree order and document.title would never change. %>
+    <% unless inertia_stack? %>
+      <title><%= content_for(:title) || "Switchboard" %></title>
+    <% end %>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover<%= ",maximum-scale=1" if native_app? %>">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "ruby_native" %>
+    <%= vite_client_tag %>
+    <%= vite_react_refresh_tag if current_stack == "inertia_react" %>
+    <%= vite_stylesheet_tag "application.css" %>
+    <% case current_stack %>
+    <% when "turbo" %>
+      <%= vite_javascript_tag "turbo" %>
+    <% when "inertia_react" %>
+      <%= vite_javascript_tag "inertia_react.jsx" %>
+    <% when "inertia_vue" %>
+      <%= vite_javascript_tag "inertia_vue" %>
+    <% end %>
+  </head>
+
+  <body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
+    <main class="max-w-lg mx-auto px-6 pb-24">
+      <% flash.each do |type, message| %>
+        <p class="mt-4 p-3 rounded-lg text-sm <%= type == "alert" ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800" %>"><%= message %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <% unless native_app? %>
+      <%# Plain anchors on purpose: full loads boot whichever stack is active,
+          which is also what makes switching stacks mid-session safe. %>
+      <nav class="fixed bottom-0 inset-x-0 border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
+        <div class="max-w-lg mx-auto flex justify-around py-3 text-sm font-medium">
+          <a href="/tasks" class="no-underline">Tasks</a>
+          <a href="/archive" class="no-underline">Archive</a>
+          <a href="/settings" class="no-underline">Settings</a>
+        </div>
+      </nav>
+    <% end %>
+  </body>
+</html>
